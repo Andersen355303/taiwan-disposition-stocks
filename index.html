@@ -143,6 +143,17 @@
   .active-heading + .group{margin-top:0}
   .b-watch{background:#fef3f2;color:#b42318;border-color:#fecdca}
   .watch-note{margin:0 2px 11px;color:var(--muted);font-size:13px;line-height:1.65}
+  .conditions{background:#fff7f6;border:1px solid #f5c6c2;border-radius:var(--radius);
+    padding:14px 16px 12px;margin-bottom:11px;box-shadow:var(--shadow)}
+  .conditions h3{margin:0 0 8px;font-size:14.5px;font-weight:800;color:#b42318}
+  .conditions h3 small{font-size:12px;font-weight:600;color:var(--muted);margin-left:6px}
+  .conditions ul{margin:0;padding:0;list-style:none;display:grid;gap:5px 18px}
+  .conditions li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.55;color:#33475e}
+  .conditions li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;
+    border-radius:50%;background:#f04438}
+  .conditions li b{color:var(--navy);font-variant-numeric:tabular-nums}
+  .conditions p{margin:9px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+  @media (min-width:680px){.conditions ul{grid-template-columns:1fr 1fr}}
   h2 .last-tag{font-size:12px;font-weight:800;color:var(--amber);background:var(--amber-bg);
     border:1px solid var(--amber-line);border-radius:999px;padding:2px 9px;white-space:nowrap}
   .flash{outline:3px solid #f5a623;outline-offset:4px;transition:outline-color .3s}
@@ -334,6 +345,16 @@ function render() {
   html += `<section id="watchlist">
     <h2>即將進入處置警戒<span class="count">${watch.length} 檔</span></h2>
     <p class="watch-note">以下證券若 ${fmtDate(data.target_date)} 再被列為注意（納入處置計算的第一款至第八款），即達處置標準。依證交所／櫃買中心「公布注意累計次數可能達處置標準」名單與注意公告次數整理，實際是否處置以官方公告為準。</p>
+    <div class="conditions">
+      <h3>處置條件<small>上市／上櫃相同，符合任一項即公布處置</small></h3>
+      <ul>
+        <li><b>連續3個營業日</b>列第一款注意</li>
+        <li><b>連續5個營業日</b>列注意（第一款至第八款）</li>
+        <li><b>最近10個營業日內6日</b>列注意（第一款至第八款）</li>
+        <li><b>最近30個營業日內12日</b>列注意（第一款至第八款）</li>
+      </ul>
+      <p>第九款以後注意不納入處置計算；交易異常嚴重時，監視業務督導會報亦可決議處置，實際以官方公告為準。</p>
+    </div>
     ${watch.length
       ? `<div class="list">${watch.map(watchItemHtml).join("")}</div>`
       : `<div class="empty">沒有符合條件的警戒名單</div>`}
@@ -413,7 +434,8 @@ function copyText() {
   const lines = [`台股處置股名單 ${fmtFull(d.target_date)}`,
     `普通股 ${d.counts.ordinary} 檔，含權證／可轉債共 ${d.counts.total} 檔`];
   if ((d.watchlist || []).length) {
-    lines.push("", "即將進入處置警戒（再列注意1次即達處置標準）：");
+    lines.push("", "即將進入處置警戒（再列注意1次即達處置標準）：",
+      "處置條件：連續3日第一款／連續5日／近10日6次／近30日12次（第一至八款）");
     for (const r of d.watchlist) {
       lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}）${r.rules && r.rules[0] ? "：" + r.rules[0] : ""}`);
     }
