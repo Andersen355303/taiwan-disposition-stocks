@@ -122,10 +122,14 @@
   h2::before{content:"";width:4px;height:19px;border-radius:3px;flex:none;
     background:linear-gradient(180deg,#0e7c86,#0a5c66)}
   #exited h2::before{background:linear-gradient(180deg,#12b76a,#027a48)}
+  #watchlist h2::before{background:linear-gradient(180deg,#f04438,#b42318)}
   h2 .count{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--teal-dark);
     background:var(--accent-bg);border:1px solid #c8e4e6;border-radius:999px;padding:3px 10px;
     font-variant-numeric:tabular-nums;white-space:nowrap}
   #exited h2 .count{color:var(--green);background:var(--green-bg);border-color:#bfe9d2}
+  #watchlist h2 .count{color:#b42318;background:#fef3f2;border-color:#fecdca}
+  .b-watch{background:#fef3f2;color:#b42318;border-color:#fecdca}
+  .watch-note{margin:0 2px 11px;color:var(--muted);font-size:13px;line-height:1.65}
   h2 .last-tag{font-size:12px;font-weight:800;color:var(--amber);background:var(--amber-bg);
     border:1px solid var(--amber-line);border-radius:999px;padding:2px 9px;white-space:nowrap}
   .flash{outline:3px solid #f5a623;outline-offset:4px;transition:outline-color .3s}
@@ -269,6 +273,34 @@ function itemHtml(row) {
     <div class="detail">${esc(row.detail || row.reason || "")}</div>
   </div>`;
 }
+function watchVisible(row) {
+  if (!state.includeOthers && row.type !== "普通股") return false;
+  if (state.market !== "全部" && row.market !== state.market) return false;
+  if (state.query && !(row.code.includes(state.query) || row.name.includes(state.query))) return false;
+  return true;
+}
+function watchItemHtml(row) {
+  const c = row.counts || {};
+  const detail = [
+    (row.rules || []).join("\n"),
+    `連續第一款 ${c.consecutive_clause1 ?? 0} 日・連續注意 ${c.consecutive_attention ?? 0} 日・近5日 ${c.last5 ?? 0} 次・近10日 ${c.last10 ?? 0} 次・近30日 ${c.last30 ?? 0} 次`,
+    row.official_situation ? `官方警戒情形：${row.official_situation}` : "",
+    row.latest_attention_date
+      ? `最近注意公告 ${fmtDate(row.latest_attention_date)}：${row.latest_attention_reason || ""}` : "",
+  ].filter(Boolean).join("\n");
+  return `<div class="item">
+    <button class="item-head" type="button" aria-expanded="false">
+      <span class="code">${esc(row.code)}</span>
+      <span><span class="name">${esc(row.name)}</span>
+      <div class="meta">${esc((row.rules || [])[0] || "再列注意1次即達處置標準")}</div></span>
+      <span class="badges"><span class="badge b-market">${esc(row.market)}</span>${
+        row.type !== "普通股" ? `<span class="badge b-market">${esc(row.type)}</span>` : ""
+      }<span class="badge b-watch">警戒</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="detail">${esc(detail)}</div>
+  </div>`;
+}
 function render() {
   const data = state.data;
   if (!data) return;
@@ -287,6 +319,14 @@ function render() {
       <h2>處置到 ${fmtDate(end)}${end === data.target_date ? `<span class="last-tag">最後一天</span>` : ""}<span class="count">${rows.length} 檔</span></h2>
       <div class="list">${rows.map(itemHtml).join("")}</div></section>`;
   }
+  const watch = (data.watchlist || []).filter(watchVisible);
+  html += `<section id="watchlist">
+    <h2>即將進入處置警戒<span class="count">${watch.length} 檔</span></h2>
+    <p class="watch-note">以下證券若 ${fmtDate(data.target_date)} 再被列為注意（納入處置計算的第一款至第八款），即達處置標準。依證交所／櫃買中心「公布注意累計次數可能達處置標準」名單與注意公告次數整理，實際是否處置以官方公告為準。</p>
+    ${watch.length
+      ? `<div class="list">${watch.map(watchItemHtml).join("")}</div>`
+      : `<div class="empty">沒有符合條件的警戒名單</div>`}
+  </section>`;
   const exited = data.exited.filter(visible);
   html += `<section id="exited">
     <h2>${fmtDate(data.target_date)} 出關・恢復一般交易<span class="count">${exited.length} 檔</span></h2>
@@ -354,6 +394,12 @@ function copyText() {
   for (const [end, rows] of groups) {
     lines.push("", `處置到 ${fmtDate(end)}：`);
     for (const r of rows) lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}）`);
+  }
+  if ((d.watchlist || []).length) {
+    lines.push("", "即將進入處置警戒（再列注意1次即達處置標準）：");
+    for (const r of d.watchlist) {
+      lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}）${r.rules && r.rules[0] ? "：" + r.rules[0] : ""}`);
+    }
   }
   if (d.exited.length) {
     lines.push("", `${fmtDate(d.target_date)} 出關：`);

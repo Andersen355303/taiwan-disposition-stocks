@@ -1,7 +1,7 @@
 {
   "target_date": "2026-12-14",
   "announcement_date": "2026-12-11",
-  "generated_at": "2026-12-14T00:57:24+08:00",
+  "generated_at": "2026-12-14T01:35:59+08:00",
   "sources": [
     {
       "name": "臺灣證券交易所",
@@ -16,7 +16,8 @@
     "ordinary": 14,
     "total": 22,
     "last_day": 3,
-    "exited": 5
+    "exited": 5,
+    "watchlist": 4
   },
   "active": [
     {
@@ -348,6 +349,88 @@
       "reason": "連續3個營業日",
       "measures": "再次處置",
       "detail": "* 公布日期：115/12/11\n* 證券代號：81551\n* 證券名稱：博智電子股份有限公司國內第一次無擔保轉換公司債\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置。\n* 處置起訖期間：\n自115年12月14日起5個營業日(115年12月14日至115年12月18日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券。但違約專戶委託買賣該有價證券時，不在此限。"
+    }
+  ],
+  "watchlist": [
+    {
+      "market": "上市",
+      "code": "911868",
+      "name": "同方友友-DR",
+      "type": "存託憑證",
+      "official_situation": "115年12月1日至115年12月11日等九個營業日已有五次",
+      "official": true,
+      "rules": [
+        "再列注意1次：最近10個營業日內6次達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 0,
+        "consecutive_attention": 0,
+        "last5": 3,
+        "last10": 5,
+        "last30": 6
+      },
+      "latest_attention_date": "2026-12-10",
+      "latest_attention_reason": "公開資訊觀測站公告當日之前一個營業日臺灣存託憑證兩地收盤價溢價126.09% ﹝第八款﹞。"
+    },
+    {
+      "market": "上櫃",
+      "code": "1591",
+      "name": "駿吉-KY",
+      "type": "普通股",
+      "official_situation": "115年12月10日至115年12月11日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "latest_attention_date": "2026-12-11",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達31.45%(第一款)"
+    },
+    {
+      "market": "上櫃",
+      "code": "1799",
+      "name": "易威",
+      "type": "普通股",
+      "official_situation": "115年12月10日至115年12月11日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "latest_attention_date": "2026-12-11",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達43.26%(第一款)\n當日之成交量較最近六十個營業日日平均成交量放大15.24倍(第三款)"
+    },
+    {
+      "market": "上櫃",
+      "code": "4174",
+      "name": "浩鼎",
+      "type": "普通股",
+      "official_situation": "115年12月10日至115年12月11日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 3,
+        "last10": 3,
+        "last30": 7
+      },
+      "latest_attention_date": "2026-12-11",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達41.94%(第一款)\n最近三十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達118.55%(第二款)\n最近六十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達305.35%(第二款)\n最近九十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達325.7%(第二款)"
     }
   ],
   "exited": [

@@ -6,6 +6,20 @@ Sources (official, no API key):
 - TPEx: https://www.tpex.org.tw/www/zh-tw/bulletin/disposal?startDate=YYYY/MM/DD&endDate=YYYY/MM/DD&type=all&order=date&id=
   (the TPEx OpenAPI tpex_disposal_information lags the website endpoint and
    misses the newest announcements, so the website JSON endpoint is used)
+- Attention announcements (for watchlist counts):
+  TWSE https://www.twse.com.tw/announcement/notice?response=json&startDate=...&endDate=...
+  TPEx https://www.tpex.org.tw/www/zh-tw/bulletin/attention?startDate=...&endDate=...&type=all
+- Official "may reach disposition standard" warning lists (watchlist membership):
+  TWSE https://www.twse.com.tw/announcement/notetrans?response=json
+  TPEx https://www.tpex.org.tw/www/zh-tw/bulletin/warning
+  Rules (TWSE/TPEx Directions Art. 6): disposition when (a) clause-1 attention
+  on 3 consecutive trading days, or (b) clause 1-8 attention on 5 consecutive
+  trading days, 6 of the last 10, or 12 of the last 30 trading days. The
+  official warning list already excludes attention days during disposition
+  periods, so it is authoritative for membership; counts/rules below are
+  computed from attention announcements for display, and a simulation
+  (adding one attention day on the target date, with window roll-off) is the
+  fallback if the official list cannot be fetched.
 - TWSE holiday schedule for trading-day calculation:
   https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=YYYYMMDD
 
@@ -36,7 +50,7 @@ def fetch_json(url):
 def parse_roc_date(text):
     """Parse ROC dates like 115/12/14, 1151214, 115/12/14~115/12/18 parts."""
     text = text.strip()
-    m = re.fullmatch(r"(\d{2,3})/(\d{1,2})/(\d{1,2})", text)
+    m = re.fullmatch(r"(\d{2,3})[/.](\d{1,2})[/.](\d{1,2})", text)
     if m:
         y, mo, d = (int(x) for x in m.groups())
         return date(y + 1911, mo, d)
@@ -214,6 +228,231 @@ def public_row(row, target):
     }
 
 
+
+CLAUSE_NUMBERS = {
+    "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7,
+    "八": 8, "九": 9, "十": 10, "十一": 11, "十二": 12, "十三": 13, "十四": 14,
+}
+
+
+def parse_clauses(text):
+    return {
+        CLAUSE_NUMBERS[m]
+        for m in re.findall(r"第([一二三四五六七八九十]+)款", text or "")
+        if m in CLAUSE_NUMBERS
+    }
+
+
+def trading_days_upto(end, holidays, count):
+    days = []
+    d = end
+    while len(days) < count:
+        if is_trading_day(d, holidays):
+            days.append(d)
+        d -= timedelta(days=1)
+    return list(reversed(days))
+
+
+def fetch_attention(start, end):
+    """Attention announcements keyed by (market, code).
+
+    Each entry: name, clause1_dates, clause18_dates, latest_date, latest_reason.
+    """
+    result = {}
+
+    def add(market, code, name, day, reason):
+        clauses = parse_clauses(reason)
+        entry = result.setdefault(
+            (market, code),
+            {"name": name, "clause1": set(), "clause18": set(),
+             "latest_date": None, "latest_reason": ""},
+        )
+        entry["name"] = name or entry["name"]
+        if 1 in clauses:
+            entry["clause1"].add(day)
+        if clauses & set(range(1, 9)):
+            entry["clause18"].add(day)
+        if entry["latest_date"] is None or day >= entry["latest_date"]:
+            entry["latest_date"] = day
+            entry["latest_reason"] = clean_text(reason)
+
+    qs = urllib.parse.urlencode(
+        {"response": "json", "startDate": start.strftime("%Y%m%d"),
+         "endDate": end.strftime("%Y%m%d")}
+    )
+    data = fetch_json(f"https://www.twse.com.tw/announcement/notice?{qs}")
+    for row in data.get("data", []):
+        # 編號,證券代號,證券名稱,累計次數,注意交易資訊,日期,收盤價,本益比
+        if len(row) < 6 or not str(row[1]).strip():
+            continue
+        add("上市", str(row[1]).strip(), str(row[2]).strip(),
+            parse_roc_date(str(row[5])), str(row[4]))
+
+    qs = urllib.parse.urlencode(
+        {"startDate": start.strftime("%Y/%m/%d"), "endDate": end.strftime("%Y/%m/%d"),
+         "type": "all", "order": "date", "id": ""}
+    )
+    data = fetch_json(f"https://www.tpex.org.tw/www/zh-tw/bulletin/attention?{qs}")
+    for table in data.get("tables", []):
+        for row in table.get("data", []):
+            # 編號,證券代號,證券名稱,累計,注意交易資訊,公告日期,收盤價,本益比,link
+            if len(row) < 6 or not str(row[1]).strip():
+                continue
+            name = re.sub(r"\(.*\)$", "", str(row[2]).strip())
+            add("上櫃", str(row[1]).strip(), name,
+                parse_roc_date(str(row[5])), str(row[4]))
+    return result
+
+
+def fetch_official_warning():
+    """Official may-reach-disposition lists. Returns (rows, dates_by_market)."""
+    rows = []
+    dates = {}
+    data = fetch_json("https://www.twse.com.tw/announcement/notetrans?response=json")
+    m = re.search(r"(\d{2,3})年(\d{1,2})月(\d{1,2})日", data.get("title", ""))
+    if m:
+        dates["上市"] = date(int(m.group(1)) + 1911, int(m.group(2)), int(m.group(3)))
+    for row in data.get("data", []):
+        if len(row) >= 4 and str(row[1]).strip():
+            rows.append({"market": "上市", "code": str(row[1]).strip(),
+                         "name": str(row[2]).strip(), "situation": str(row[3]).strip()})
+    data = fetch_json("https://www.tpex.org.tw/www/zh-tw/bulletin/warning")
+    for table in data.get("tables", []):
+        raw_date = str(table.get("date") or "")
+        if re.fullmatch(r"\d{8}", raw_date):
+            dates["上櫃"] = date(int(raw_date[:4]), int(raw_date[4:6]), int(raw_date[6:]))
+        for row in table.get("data", []):
+            if len(row) >= 4 and str(row[1]).strip():
+                rows.append({"market": "上櫃", "code": str(row[1]).strip(),
+                             "name": str(row[2]).strip(), "situation": str(row[3]).strip()})
+    return rows, dates
+
+
+def watchlist_type(code, name):
+    if name.endswith("-DR"):
+        return "存託憑證"
+    if len(code) == 4:
+        return "普通股"
+    if len(code) == 6:
+        return "權證"
+    if len(code) == 5:
+        return "可轉債"
+    return "其他"
+
+
+def attention_counts(entry, trading_days):
+    """Counts as of the last trading day in trading_days (latest announcement)."""
+    def consecutive(date_set):
+        n = 0
+        for day in reversed(trading_days):
+            if day in date_set:
+                n += 1
+            else:
+                break
+        return n
+
+    return {
+        "consecutive_clause1": consecutive(entry["clause1"]),
+        "consecutive_attention": consecutive(entry["clause18"]),
+        "last5": sum(1 for d in trading_days[-5:] if d in entry["clause18"]),
+        "last10": sum(1 for d in trading_days[-10:] if d in entry["clause18"]),
+        "last30": sum(1 for d in trading_days[-30:] if d in entry["clause18"]),
+    }
+
+
+def simulated_rules(entry, trading_days):
+    """Rules that one more attention day on the next trading day would trigger.
+
+    trading_days ends at the latest announcement date; the simulated day is
+    the next trading day, so 10/30-day windows roll off their oldest day.
+    Exact thresholds only, so securities that already triggered are excluded.
+    """
+    rules = []
+    if len(trading_days) >= 2 and all(d in entry["clause1"] for d in trading_days[-2:]):
+        if len(trading_days) < 3 or trading_days[-3] not in entry["clause1"]:
+            rules.append("再列注意1次（第一款）：連續3個營業日達處置標準")
+    if len(trading_days) >= 4 and all(d in entry["clause18"] for d in trading_days[-4:]):
+        if len(trading_days) < 5 or trading_days[-5] not in entry["clause18"]:
+            rules.append("再列注意1次：連續5個營業日達處置標準")
+    if sum(1 for d in trading_days[-9:] if d in entry["clause18"]) == 5:
+        rules.append("再列注意1次：最近10個營業日內6次達處置標準")
+    if sum(1 for d in trading_days[-29:] if d in entry["clause18"]) == 11:
+        rules.append("再列注意1次：最近30個營業日內12次達處置標準")
+    return rules
+
+
+def build_watchlist(latest_announcement, holidays, active_keys, disposition_rows):
+    trading_days = trading_days_upto(latest_announcement, holidays, 35)
+    try:
+        attention = fetch_attention(latest_announcement - timedelta(days=75),
+                                    latest_announcement)
+    except Exception as exc:
+        print(f"warning: attention fetch failed: {exc}", file=sys.stderr)
+        attention = {}
+
+    official = []
+    try:
+        rows, warning_dates = fetch_official_warning()
+        # Only trust a market's list when it is dated the latest announcement
+        # day; a stale list would describe a different next trading day.
+        official = [r for r in rows
+                    if warning_dates.get(r["market"]) == latest_announcement]
+        if rows and not official:
+            print(f"warning: official warning dates {warning_dates} != "
+                  f"{latest_announcement}, using simulation", file=sys.stderr)
+    except Exception as exc:
+        print(f"warning: official warning fetch failed: {exc}", file=sys.stderr)
+
+    candidates = {}
+    if official:
+        for row in official:
+            candidates[(row["market"], row["code"])] = {
+                "name": row["name"], "situation": row["situation"], "official": True,
+            }
+    else:
+        # Fallback simulation. Attention days during/before a recent
+        # disposition do not count toward a new disposition, which the
+        # official list handles; approximate by excluding any security with
+        # a disposition period overlapping the last 30 trading days.
+        window_start = trading_days[-30] if len(trading_days) >= 30 else trading_days[0]
+        recently_disposed = {
+            (r["market"], r["code"]) for r in disposition_rows
+            if r["end"] >= window_start
+        }
+        for key, entry in attention.items():
+            if key in recently_disposed:
+                continue
+            if simulated_rules(entry, trading_days):
+                candidates[key] = {"name": entry["name"], "situation": "",
+                                   "official": False}
+
+    watchlist = []
+    for (market, code), cand in candidates.items():
+        if (market, code) in active_keys:
+            continue
+        entry = attention.get((market, code),
+                              {"clause1": set(), "clause18": set(),
+                               "latest_date": None, "latest_reason": ""})
+        rules = simulated_rules(entry, trading_days)
+        if not rules and cand["situation"]:
+            rules = [f"再列注意1次即達處置標準（官方：{cand['situation']}）"]
+        watchlist.append({
+            "market": market,
+            "code": code,
+            "name": cand["name"],
+            "type": watchlist_type(code, cand["name"]),
+            "official_situation": cand["situation"],
+            "official": cand["official"],
+            "rules": rules,
+            "counts": attention_counts(entry, trading_days),
+            "latest_attention_date": (entry["latest_date"].isoformat()
+                                      if entry["latest_date"] else None),
+            "latest_attention_reason": entry["latest_reason"],
+        })
+    watchlist.sort(key=lambda r: (r["market"], r["code"]))
+    return watchlist
+
+
 def main():
     now = datetime.now(TAIPEI)
     today = now.date()
@@ -269,6 +508,10 @@ def main():
         key=lambda r: (r["market"], r["code"]),
     )
 
+    watchlist = build_watchlist(
+        latest_announcement, holidays, set(active_by_key), rows
+    )
+
     payload = {
         "target_date": target.isoformat(),
         "announcement_date": latest_announcement.isoformat(),
@@ -282,8 +525,10 @@ def main():
             "total": len(active),
             "last_day": sum(1 for r in active if r["last_day"]),
             "exited": len(exited),
+            "watchlist": len(watchlist),
         },
         "active": active,
+        "watchlist": watchlist,
         "exited": exited,
     }
 
@@ -291,7 +536,8 @@ def main():
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
         f"target={target} announcement={latest_announcement} "
-        f"ordinary={payload['counts']['ordinary']} total={len(active)} exited={len(exited)}"
+        f"ordinary={payload['counts']['ordinary']} total={len(active)} "
+        f"watchlist={len(watchlist)} exited={len(exited)}"
     )
 
 
