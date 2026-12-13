@@ -351,7 +351,7 @@ function render() {
   }
   for (const [end, rows] of groups) {
     html += `<section class="group" id="group-${end}">
-      <h2>處置到 ${fmtDate(end)}${end === data.target_date ? `<span class="last-tag">最後一天</span>` : ""}<span class="count">${rows.length} 檔</span></h2>
+      <h2>${fmtDate(end)}${end === data.target_date ? `<span class="last-tag">最後一天</span>` : ""}<span class="count">${rows.length} 檔</span></h2>
       <div class="list">${rows.map(itemHtml).join("")}</div></section>`;
   }
   $("#content").innerHTML = html;
@@ -429,7 +429,7 @@ function copyText() {
   }
   lines.push("", "處置中名單：");
   for (const [end, rows] of groups) {
-    lines.push("", `處置到 ${fmtDate(end)}：`);
+    lines.push("", `${fmtDate(end)}：`);
     for (const r of rows) lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}）`);
   }
   lines.push("", "資料來源：臺灣證券交易所、證券櫃檯買賣中心");
