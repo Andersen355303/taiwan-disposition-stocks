@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股處置股名單</title>
+<meta name="description" content="台股處置股名單，依證交所與櫃買中心公告每日盤後自動更新。">
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--text:#17202b;--muted:#667085;--line:#e3e7ee;
+    --accent:#175cd3;--accent-bg:#eff4ff;--warn:#b54708;--warn-bg:#fffaeb;
+    --ok:#027a48;--ok-bg:#ecfdf3;--repeat:#6941c6;--repeat-bg:#f4f3ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif}
+  header{background:#0b2a5b;color:#fff;padding:18px 16px 14px}
+  .header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;max-width:880px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px}
+  .subtitle{font-size:14px;opacity:.92;line-height:1.5}
+  #updateBtn{flex:none;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);
+    color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+  #updateBtn:active{background:rgba(255,255,255,.28)}
+  main{max-width:880px;margin:0 auto;padding:14px 12px 90px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit;width:100%}
+  .tile .num{font-size:30px;font-weight:700;line-height:1.1}
+  .tile .label{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .tile .arrow{position:absolute;top:10px;right:12px;color:var(--accent);font-weight:700}
+  .controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
+  .controls .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #search{flex:1 1 180px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .toggle{display:flex;align-items:center;gap:7px;font-size:14px;background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+  .toggle input{width:18px;height:18px;accent-color:var(--accent)}
+  #copyBtn{border:1px solid var(--accent);color:var(--accent);background:var(--accent-bg);
+    border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
+  section{margin-top:18px;scroll-margin-top:118px}
+  h2{font-size:18px;margin:0 0 10px}
+  .group{scroll-margin-top:118px}
+  .flash{outline:3px solid #fdb022;outline-offset:3px;border-radius:14px;transition:outline-color .3s}
+  .list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .item{border-top:1px solid var(--line)}
+  .item:first-child{border-top:none}
+  .item-head{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;
+    border:none;padding:13px 14px;cursor:pointer;font:inherit;color:inherit}
+  .code{font-weight:700;font-variant-numeric:tabular-nums;min-width:58px}
+  .name{font-weight:600}
+  .meta{color:var(--muted);font-size:13px;margin-top:2px}
+  .badges{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .badge{font-size:12px;border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .b-market{background:#eef2f6;color:#344054}
+  .b-last{background:var(--warn-bg);color:var(--warn)}
+  .b-start{background:var(--ok-bg);color:var(--ok)}
+  .b-repeat{background:var(--repeat-bg);color:var(--repeat)}
+  .detail{display:none;padding:0 14px 14px 82px;color:#344054;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+  .item.open .detail{display:block}
+  .empty,.status{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px;color:var(--muted);text-align:center}
+  footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px;line-height:1.7}
+  footer a{color:var(--accent)}
+  #topBtn{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;
+    display:none;border:none;border-radius:999px;padding:13px 17px;background:#fdb022;color:#7a2e0e;
+    font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer}
+  @media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-row">
+    <div>
+      <h1>台股處置股名單</h1>
+      <div class="subtitle" id="subtitle">載入中…</div>
+    </div>
+    <button id="updateBtn" type="button">更新</button>
+  </div>
+</header>
+
+<main>
+  <div class="tiles" id="tiles" aria-label="名單摘要"></div>
+
+  <div class="controls">
+    <div class="row">
+      <input id="search" type="search" placeholder="搜尋代號或股名" aria-label="搜尋代號或股名">
+      <button class="chip" type="button" data-market="全部" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-market="上市" aria-pressed="false">上市</button>
+      <button class="chip" type="button" data-market="上櫃" aria-pressed="false">上櫃</button>
+      <label class="toggle"><input id="includeOthers" type="checkbox">含權證／可轉債</label>
+      <button id="copyBtn" type="button">複製名單文字</button>
+    </div>
+  </div>
+
+  <div id="content"><div class="status">載入名單中…</div></div>
+</main>
+
+<footer id="footer"></footer>
+<button id="topBtn" type="button" aria-label="回到最上面">↑ 回到最上面</button>
+
+<script>
+"use strict";
+const state = { data: null, market: "全部", query: "", includeOthers: false };
+const $ = (s) => document.querySelector(s);
+const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+
+function fmtDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const wd = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${m}/${d}（${wd}）`;
+}
+function fmtFull(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${y}/${m}/${d}（${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}）`;
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function visible(row) {
+  if (!state.includeOthers && row.type !== "普通股") return false;
+  if (state.market !== "全部" && row.market !== state.market) return false;
+  if (state.query && !(row.code.includes(state.query) || row.name.includes(state.query))) return false;
+  return true;
+}
+function badges(row) {
+  let out = `<span class="badge b-market">${esc(row.market)}</span>`;
+  if (row.type !== "普通股") out += `<span class="badge b-market">${esc(row.type)}</span>`;
+  if (row.last_day) out += `<span class="badge b-last">最後一天</span>`;
+  if (row.starts_on_target) out += `<span class="badge b-start">今日起</span>`;
+  if (row.repeat) out += `<span class="badge b-repeat">再次處置</span>`;
+  return out;
+}
+function itemHtml(row) {
+  return `<div class="item">
+    <button class="item-head" type="button" aria-expanded="false">
+      <span class="code">${esc(row.code)}</span>
+      <span><span class="name">${esc(row.name)}</span>
+      <div class="meta">處置 ${fmtDate(row.start)}～${fmtDate(row.end)}</div></span>
+      <span class="badges">${badges(row)}</span>
+    </button>
+    <div class="detail">${esc(row.detail || row.reason || "")}</div>
+  </div>`;
+}
+function render() {
+  const data = state.data;
+  if (!data) return;
+  const active = data.active.filter(visible);
+  const groups = new Map();
+  for (const row of active) {
+    if (!groups.has(row.end)) groups.set(row.end, []);
+    groups.get(row.end).push(row);
+  }
+  let html = "";
+  if (!active.length) {
+    html += `<div class="empty">沒有符合條件的處置股</div>`;
+  }
+  for (const [end, rows] of groups) {
+    html += `<section class="group" id="group-${end}">
+      <h2>處置到 ${fmtDate(end)}${end === data.target_date ? "（最後一天）" : ""}・${rows.length} 檔</h2>
+      <div class="list">${rows.map(itemHtml).join("")}</div></section>`;
+  }
+  const exited = data.exited.filter(visible);
+  html += `<section id="exited">
+    <h2>${fmtDate(data.target_date)} 出關・恢復一般交易・${exited.length} 檔</h2>
+    ${exited.length
+      ? `<div class="list">${exited.map(itemHtml).join("")}</div>`
+      : `<div class="empty">沒有符合條件的出關名單</div>`}
+  </section>`;
+  $("#content").innerHTML = html;
+  document.querySelectorAll(".item-head").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.parentElement;
+      const open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+}
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 1600);
+}
+function clearFilters(includeOthers) {
+  state.query = ""; $("#search").value = "";
+  state.market = "全部";
+  document.querySelectorAll("[data-market]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.market === "全部")));
+  state.includeOthers = includeOthers;
+  $("#includeOthers").checked = includeOthers;
+  render();
+}
+function renderTiles() {
+  const d = state.data, c = d.counts;
+  const tiles = [
+    { num: c.ordinary, label: "普通股處置中", action: () => { clearFilters(false); scrollToId("group-" + firstEnd(false)); } },
+    { num: c.total, label: "含權證／可轉債", action: () => { clearFilters(true); scrollToId("group-" + firstEnd(true)); } },
+    { num: c.last_day, label: `${fmtDate(d.target_date)} 最後一天`, action: () => { clearFilters(false); scrollToId("group-" + d.target_date); } },
+    { num: c.exited, label: `${fmtDate(d.target_date)} 出關恢復交易`, action: () => { clearFilters(true); scrollToId("exited"); } },
+  ];
+  const wrap = $("#tiles");
+  wrap.innerHTML = "";
+  for (const t of tiles) {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "tile";
+    btn.innerHTML = `<span class="arrow">↓</span><div class="num">${t.num}</div><div class="label">${esc(t.label)}</div>`;
+    btn.addEventListener("click", t.action);
+    wrap.appendChild(btn);
+  }
+}
+function firstEnd(includeOthers) {
+  const rows = state.data.active.filter((r) => includeOthers || r.type === "普通股");
+  return rows.length ? rows[0].end : state.data.target_date;
+}
+function copyText() {
+  const d = state.data;
+  const lines = [`台股處置股名單 ${fmtFull(d.target_date)}`,
+    `普通股 ${d.counts.ordinary} 檔，含權證／可轉債共 ${d.counts.total} 檔`];
+  const groups = new Map();
+  for (const r of d.active) {
+    if (!groups.has(r.end)) groups.set(r.end, []);
+    groups.get(r.end).push(r);
+  }
+  for (const [end, rows] of groups) {
+    lines.push("", `處置到 ${fmtDate(end)}：`);
+    for (const r of rows) lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}）`);
+  }
+  if (d.exited.length) {
+    lines.push("", `${fmtDate(d.target_date)} 出關：`);
+    for (const r of d.exited) lines.push(`${r.code} ${r.name}（${r.market}）`);
+  }
+  lines.push("", "資料來源：臺灣證券交易所、證券櫃檯買賣中心");
+  return lines.join("\n");
+}
+async function load() {
+  const resp = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+  if (!resp.ok) throw new Error("data.json " + resp.status);
+  state.data = await resp.json();
+  const d = state.data;
+  $("#subtitle").textContent =
+    `${fmtFull(d.target_date)} 處置名單・依 ${fmtFull(d.announcement_date)} 盤後公告`;
+  $("#footer").innerHTML =
+    `資料來源：<a href="${esc(d.sources[0].url)}" target="_blank" rel="noopener">臺灣證券交易所</a>、` +
+    `<a href="${esc(d.sources[1].url)}" target="_blank" rel="noopener">證券櫃檯買賣中心</a>公告。` +
+    `每個交易日盤後自動更新；實際處置期間與措施以官方公告為準。`;
+  renderTiles();
+  render();
+}
+$("#updateBtn").addEventListener("click", () => location.reload());
+$("#search").addEventListener("input", (e) => { state.query = e.target.value.trim(); render(); });
+document.querySelectorAll("[data-market]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.market = btn.dataset.market;
+    document.querySelectorAll("[data-market]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+$("#includeOthers").addEventListener("change", (e) => {
+  state.includeOthers = e.target.checked; render();
+});
+$("#copyBtn").addEventListener("click", async (e) => {
+  try {
+    await navigator.clipboard.writeText(copyText());
+    e.target.textContent = "已複製";
+  } catch {
+    e.target.textContent = "複製失敗，請長按選取";
+  }
+  setTimeout(() => { e.target.textContent = "複製名單文字"; }, 2000);
+});
+const topBtn = $("#topBtn");
+window.addEventListener("scroll", () => {
+  topBtn.style.display = window.scrollY > 500 ? "block" : "none";
+}, { passive: true });
+topBtn.addEventListener("click", () => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+});
+load().catch((err) => {
+  $("#subtitle").textContent = "名單載入失敗，請按更新再試一次";
+  $("#content").innerHTML = `<div class="status">載入失敗（${esc(err.message)}）</div>`;
+});
+</script>
+</body>
+</html>

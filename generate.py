@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Generate data.json for the Taiwan disposition-stock list page.
+
+Sources (official, no API key):
+- TWSE: https://www.twse.com.tw/announcement/punish?response=json&startDate=YYYYMMDD&endDate=YYYYMMDD
+- TPEx: https://www.tpex.org.tw/www/zh-tw/bulletin/disposal?startDate=YYYY/MM/DD&endDate=YYYY/MM/DD&type=all&order=date&id=
+  (the TPEx OpenAPI tpex_disposal_information lags the website endpoint and
+   misses the newest announcements, so the website JSON endpoint is used)
+- TWSE holiday schedule for trading-day calculation:
+  https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=YYYYMMDD
+
+Standard library only. Run: python3 generate.py
+Writes data.json next to this script.
+"""
+
+import html
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+TAIPEI = timezone(timedelta(hours=8))
+HERE = Path(__file__).resolve().parent
+HEADERS = {"User-Agent": "Mozilla/5.0 (disposition-list generator)"}
+
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def parse_roc_date(text):
+    """Parse ROC dates like 115/12/14, 1151214, 115/12/14~115/12/18 parts."""
+    text = text.strip()
+    m = re.fullmatch(r"(\d{2,3})/(\d{1,2})/(\d{1,2})", text)
+    if m:
+        y, mo, d = (int(x) for x in m.groups())
+        return date(y + 1911, mo, d)
+    m = re.fullmatch(r"(\d{2,3})(\d{2})(\d{2})", text)
+    if m:
+        y, mo, d = (int(x) for x in m.groups())
+        return date(y + 1911, mo, d)
+    raise ValueError(f"unrecognised ROC date: {text!r}")
+
+
+def parse_period(text):
+    parts = re.split(r"[~～]", text.strip())
+    if len(parts) != 2:
+        raise ValueError(f"unrecognised disposition period: {text!r}")
+    return parse_roc_date(parts[0]), parse_roc_date(parts[1])
+
+
+def clean_text(text):
+    if not text:
+        return ""
+    text = re.sub(r"<br\s*/?>", "\n", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text)
+    lines = [ln.strip() for ln in text.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+
+def classify(code, name, detail):
+    if "認購權證" in detail or "認售權證" in detail or re.search(r"[購售]\d", name):
+        return "權證"
+    if "轉換公司債" in detail or "交換公司債" in detail:
+        return "可轉債"
+    if len(code) == 6:
+        return "權證"
+    if len(code) == 5 and not code.startswith("0"):
+        return "可轉債"
+    if len(code) == 4:
+        return "普通股"
+    return "其他"
+
+
+def is_repeat(measures, detail):
+    return any(k in measures for k in ("再次", "第二次", "第三次")) or (
+        "最近30個營業日內曾發布處置" in detail
+        or "最近三十個營業日內曾發布處置" in detail
+    )
+
+
+def fetch_holidays(years):
+    """Return set of non-trading weekdays from the TWSE holiday schedule."""
+    holidays = set()
+    for year in years:
+        url = (
+            "https://www.twse.com.tw/holidaySchedule/holidaySchedule"
+            f"?response=json&date={year}0101"
+        )
+        try:
+            data = fetch_json(url)
+        except Exception as exc:  # holiday data is best-effort
+            print(f"warning: holiday fetch failed for {year}: {exc}", file=sys.stderr)
+            continue
+        for row in data.get("data", []):
+            if len(row) < 3:
+                continue
+            day = date.fromisoformat(row[0])
+            name, desc = row[1], row[2]
+            if "開始交易" in name or "最後交易" in name:
+                continue
+            if "放假" in desc or "無交易" in name or "無交易" in desc:
+                holidays.add(day)
+    return holidays
+
+
+def is_trading_day(day, holidays):
+    return day.weekday() < 5 and day not in holidays
+
+
+def next_trading_day(day, holidays):
+    d = day + timedelta(days=1)
+    while not is_trading_day(d, holidays):
+        d += timedelta(days=1)
+    return d
+
+
+def prev_trading_day(day, holidays):
+    d = day - timedelta(days=1)
+    while not is_trading_day(d, holidays):
+        d -= timedelta(days=1)
+    return d
+
+
+def fetch_twse(start, end):
+    qs = urllib.parse.urlencode(
+        {
+            "response": "json",
+            "startDate": start.strftime("%Y%m%d"),
+            "endDate": end.strftime("%Y%m%d"),
+        }
+    )
+    data = fetch_json(f"https://www.twse.com.tw/announcement/punish?{qs}")
+    rows = []
+    for row in data.get("data", []):
+        # 編號,公布日期,證券代號,證券名稱,累計,處置條件,處置起迄時間,處置措施,處置內容,備註
+        if len(row) < 9 or not str(row[2]).strip():
+            continue
+        begin, finish = parse_period(str(row[6]))
+        detail = clean_text(str(row[8]))
+        rows.append(
+            {
+                "market": "上市",
+                "code": str(row[2]).strip(),
+                "name": str(row[3]).strip(),
+                "announcement_date": parse_roc_date(str(row[1])),
+                "start": begin,
+                "end": finish,
+                "reason": str(row[5]).strip(),
+                "measures": str(row[7]).strip(),
+                "detail": detail,
+            }
+        )
+    return rows
+
+
+def fetch_tpex(start, end):
+    qs = urllib.parse.urlencode(
+        {
+            "startDate": start.strftime("%Y/%m/%d"),
+            "endDate": end.strftime("%Y/%m/%d"),
+            "type": "all",
+            "order": "date",
+            "id": "",
+        }
+    )
+    data = fetch_json(f"https://www.tpex.org.tw/www/zh-tw/bulletin/disposal?{qs}")
+    rows = []
+    for table in data.get("tables", []):
+        for row in table.get("data", []):
+            # 編號,公布日期,證券代號,證券名稱,累計,處置起訖時間,處置原因,處置措施,處置內容,收盤價,本益比
+            if len(row) < 9 or not str(row[2]).strip():
+                continue
+            begin, finish = parse_period(str(row[5]))
+            detail = clean_text(str(row[8]))
+            name = re.sub(r"\(.*\)$", "", str(row[3]).strip())
+            rows.append(
+                {
+                    "market": "上櫃",
+                    "code": str(row[2]).strip(),
+                    "name": name,
+                    "announcement_date": parse_roc_date(str(row[1])),
+                    "start": begin,
+                    "end": finish,
+                    "reason": str(row[6]).strip(),
+                    "measures": str(row[7]).strip(),
+                    "detail": detail,
+                }
+            )
+    return rows
+
+
+def public_row(row, target):
+    return {
+        "market": row["market"],
+        "code": row["code"],
+        "name": row["name"],
+        "type": classify(row["code"], row["name"], row["detail"]),
+        "announcement_date": row["announcement_date"].isoformat(),
+        "start": row["start"].isoformat(),
+        "end": row["end"].isoformat(),
+        "repeat": is_repeat(row["measures"], row["detail"]),
+        "starts_on_target": row["start"] == target,
+        "last_day": row["end"] == target,
+        "reason": row["reason"],
+        "measures": row["measures"],
+        "detail": row["detail"],
+    }
+
+
+def main():
+    now = datetime.now(TAIPEI)
+    today = now.date()
+    holidays = fetch_holidays({today.year - 1, today.year, today.year + 1})
+
+    start = today - timedelta(days=45)
+    end = today + timedelta(days=45)
+    rows = fetch_twse(start, end) + fetch_tpex(start, end)
+    if not rows:
+        raise SystemExit("no disposition announcements returned by TWSE/TPEx")
+
+    latest_announcement = max(r["announcement_date"] for r in rows)
+
+    # Target = next trading day after the latest announcement. On a trading
+    # day before that day's announcements are published this is today itself,
+    # which is the correct list until the evening announcements arrive.
+    target = next_trading_day(latest_announcement, holidays)
+    if target < today:
+        # No new announcements for a while; advance to the upcoming session.
+        if is_trading_day(today, holidays) and now.hour < 15:
+            target = today
+        else:
+            target = next_trading_day(today, holidays)
+
+    previous = prev_trading_day(target, holidays)
+
+    active_by_key = {}
+    for row in rows:
+        if row["start"] <= target <= row["end"]:
+            key = (row["market"], row["code"])
+            current = active_by_key.get(key)
+            # Overlapping repeat dispositions: keep the newest announcement.
+            if current is None or (row["announcement_date"], row["end"]) >= (
+                current["announcement_date"],
+                current["end"],
+            ):
+                active_by_key[key] = row
+
+    exited_by_key = {}
+    for row in rows:
+        key = (row["market"], row["code"])
+        if row["end"] == previous and key not in active_by_key:
+            current = exited_by_key.get(key)
+            if current is None or row["announcement_date"] >= current["announcement_date"]:
+                exited_by_key[key] = row
+
+    active = sorted(
+        (public_row(r, target) for r in active_by_key.values()),
+        key=lambda r: (r["end"], r["market"], r["code"]),
+    )
+    exited = sorted(
+        (public_row(r, target) for r in exited_by_key.values()),
+        key=lambda r: (r["market"], r["code"]),
+    )
+
+    payload = {
+        "target_date": target.isoformat(),
+        "announcement_date": latest_announcement.isoformat(),
+        "generated_at": now.isoformat(timespec="seconds"),
+        "sources": [
+            {"name": "臺灣證券交易所", "url": "https://www.twse.com.tw/zh/announcement/punish.html"},
+            {"name": "證券櫃檯買賣中心", "url": "https://www.tpex.org.tw/zh-tw/bulletin/disposal.html"},
+        ],
+        "counts": {
+            "ordinary": sum(1 for r in active if r["type"] == "普通股"),
+            "total": len(active),
+            "last_day": sum(1 for r in active if r["last_day"]),
+            "exited": len(exited),
+        },
+        "active": active,
+        "exited": exited,
+    }
+
+    out = HERE / "data.json"
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"target={target} announcement={latest_announcement} "
+        f"ordinary={payload['counts']['ordinary']} total={len(active)} exited={len(exited)}"
+    )
+
+
+if __name__ == "__main__":
+    main()
