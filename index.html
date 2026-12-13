@@ -71,6 +71,11 @@
   .tile:nth-child(2){--tile-a:#2563eb;--tile-b:#175cd3}
   .tile:nth-child(3){--tile-a:#f59e0b;--tile-b:#d97706}
   .tile:nth-child(4){--tile-a:#12b76a;--tile-b:#027a48}
+  .tile:nth-child(5){--tile-a:#f04438;--tile-b:#b42318}
+  .tile-watch{grid-column:1/-1;display:flex;align-items:center;gap:15px;
+    padding-top:14px;padding-bottom:14px}
+  .tile-watch .label{margin-top:0;font-size:15.5px;font-weight:800;color:#b42318}
+  .tile-watch .label small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
   .tile .num{font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.01em;
     font-variant-numeric:tabular-nums;color:var(--navy)}
   .tile .num small{font-size:15px;font-weight:700;color:var(--faint);margin-left:3px}
@@ -81,6 +86,7 @@
   .tile:nth-child(2) .arrow{background:var(--blue-bg)}
   .tile:nth-child(3) .arrow{background:var(--amber-bg)}
   .tile:nth-child(4) .arrow{background:var(--green-bg)}
+  .tile:nth-child(5) .arrow{background:#fef3f2}
 
   /* ---------- Sticky controls ---------- */
   .controls{position:sticky;top:0;z-index:20;margin:0 -14px;padding:10px 14px 12px;
@@ -176,10 +182,14 @@
   #topBtn:active{transform:scale(.95)}
 
   @media (min-width:680px){
-    .tiles{grid-template-columns:repeat(4,1fr);gap:13px}
+    .tiles{grid-template-columns:repeat(5,1fr);gap:11px}
     h1{font-size:34px}
     header{padding:34px 16px 58px}
-    .tile .num{font-size:40px}
+    .tile{padding:16px 13px 15px 16px}
+    .tile .num{font-size:36px}
+    .tile-watch{grid-column:auto;display:block;padding-top:16px;padding-bottom:15px}
+    .tile-watch .label{margin-top:5px;font-size:13.5px}
+    .tile-watch .label small{display:none}
   }
   @media (max-width:420px){
     .detail{margin-left:16px}
@@ -367,13 +377,17 @@ function renderTiles() {
     { num: c.total, label: "含權證／可轉債", action: () => { clearFilters(true); scrollToId("group-" + firstEnd(true)); } },
     { num: c.last_day, label: `${fmtDate(d.target_date)} 最後一天`, action: () => { clearFilters(false); scrollToId("group-" + d.target_date); } },
     { num: c.exited, label: `${fmtDate(d.target_date)} 出關恢復交易`, action: () => { clearFilters(true); scrollToId("exited"); } },
+    { num: c.watchlist ?? (d.watchlist || []).length, label: "即將進入處置警戒",
+      sub: "再列注意1次即達處置標準，點此前往", className: "tile-watch",
+      action: () => { clearFilters(true); scrollToId("watchlist"); } },
   ];
   const wrap = $("#tiles");
   wrap.innerHTML = "";
   for (const t of tiles) {
     const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "tile";
-    btn.innerHTML = `<span class="arrow">↓</span><div class="num">${t.num}<small>檔</small></div><div class="label">${esc(t.label)}</div>`;
+    btn.type = "button"; btn.className = "tile" + (t.className ? " " + t.className : "");
+    btn.setAttribute("aria-label", `${t.label} ${t.num} 檔，點此前往`);
+    btn.innerHTML = `<span class="arrow">↓</span><div class="num">${t.num}<small>檔</small></div><div class="label">${esc(t.label)}${t.sub ? `<small>${esc(t.sub)}</small>` : ""}</div>`;
     btn.addEventListener("click", t.action);
     wrap.appendChild(btn);
   }
