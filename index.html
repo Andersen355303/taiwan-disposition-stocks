@@ -134,6 +134,12 @@
     font-variant-numeric:tabular-nums;white-space:nowrap}
   #exited h2 .count{color:var(--green);background:var(--green-bg);border-color:#bfe9d2}
   #watchlist h2 .count{color:#b42318;background:#fef3f2;border-color:#fecdca}
+  /* Promoted sections sit at the top, right under the controls */
+  #watchlist{margin-top:18px}
+  #watchlist .list{border-color:#f5c6c2;box-shadow:0 1px 2px rgba(180,35,24,.05),0 10px 26px -14px rgba(180,35,24,.35)}
+  #exited .list{border-color:#bfe9d2;box-shadow:0 1px 2px rgba(2,122,72,.05),0 10px 26px -14px rgba(2,122,72,.32)}
+  .active-heading{margin-top:30px}
+  .active-heading + .group{margin-top:0}
   .b-watch{background:#fef3f2;color:#b42318;border-color:#fecdca}
   .watch-note{margin:0 2px 11px;color:var(--muted);font-size:13px;line-height:1.65}
   h2 .last-tag{font-size:12px;font-weight:800;color:var(--amber);background:var(--amber-bg);
@@ -320,15 +326,9 @@ function render() {
     if (!groups.has(row.end)) groups.set(row.end, []);
     groups.get(row.end).push(row);
   }
+  // Readers care most about who is about to enter disposition and who just
+  // exited, so those two sections come first, then the disposition list.
   let html = "";
-  if (!active.length) {
-    html += `<div class="empty">沒有符合條件的處置股</div>`;
-  }
-  for (const [end, rows] of groups) {
-    html += `<section class="group" id="group-${end}">
-      <h2>處置到 ${fmtDate(end)}${end === data.target_date ? `<span class="last-tag">最後一天</span>` : ""}<span class="count">${rows.length} 檔</span></h2>
-      <div class="list">${rows.map(itemHtml).join("")}</div></section>`;
-  }
   const watch = (data.watchlist || []).filter(watchVisible);
   html += `<section id="watchlist">
     <h2>即將進入處置警戒<span class="count">${watch.length} 檔</span></h2>
@@ -344,6 +344,15 @@ function render() {
       ? `<div class="list">${exited.map(itemHtml).join("")}</div>`
       : `<div class="empty">沒有符合條件的出關名單</div>`}
   </section>`;
+  html += `<h2 class="active-heading">處置中名單<span class="count">${active.length} 檔</span></h2>`;
+  if (!active.length) {
+    html += `<div class="empty">沒有符合條件的處置股</div>`;
+  }
+  for (const [end, rows] of groups) {
+    html += `<section class="group" id="group-${end}">
+      <h2>處置到 ${fmtDate(end)}${end === data.target_date ? `<span class="last-tag">最後一天</span>` : ""}<span class="count">${rows.length} 檔</span></h2>
+      <div class="list">${rows.map(itemHtml).join("")}</div></section>`;
+  }
   $("#content").innerHTML = html;
   document.querySelectorAll(".item-head").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -400,15 +409,6 @@ function copyText() {
   const d = state.data;
   const lines = [`台股處置股名單 ${fmtFull(d.target_date)}`,
     `普通股 ${d.counts.ordinary} 檔，含權證／可轉債共 ${d.counts.total} 檔`];
-  const groups = new Map();
-  for (const r of d.active) {
-    if (!groups.has(r.end)) groups.set(r.end, []);
-    groups.get(r.end).push(r);
-  }
-  for (const [end, rows] of groups) {
-    lines.push("", `處置到 ${fmtDate(end)}：`);
-    for (const r of rows) lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}）`);
-  }
   if ((d.watchlist || []).length) {
     lines.push("", "即將進入處置警戒（再列注意1次即達處置標準）：");
     for (const r of d.watchlist) {
@@ -418,6 +418,16 @@ function copyText() {
   if (d.exited.length) {
     lines.push("", `${fmtDate(d.target_date)} 出關：`);
     for (const r of d.exited) lines.push(`${r.code} ${r.name}（${r.market}）`);
+  }
+  const groups = new Map();
+  for (const r of d.active) {
+    if (!groups.has(r.end)) groups.set(r.end, []);
+    groups.get(r.end).push(r);
+  }
+  lines.push("", "處置中名單：");
+  for (const [end, rows] of groups) {
+    lines.push("", `處置到 ${fmtDate(end)}：`);
+    for (const r of rows) lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}）`);
   }
   lines.push("", "資料來源：臺灣證券交易所、證券櫃檯買賣中心");
   return lines.join("\n");
