@@ -69,13 +69,14 @@
   .tile:active{transform:scale(.985)}
   .tile:nth-child(1){--tile-a:#0e7c86;--tile-b:#0a5c66}
   .tile:nth-child(2){--tile-a:#2563eb;--tile-b:#175cd3}
-  .tile:nth-child(3){--tile-a:#f59e0b;--tile-b:#d97706}
+  .tile:nth-child(3){--tile-a:#f04438;--tile-b:#b42318}
   .tile:nth-child(4){--tile-a:#12b76a;--tile-b:#027a48}
-  .tile:nth-child(5){--tile-a:#f04438;--tile-b:#b42318}
-  .tile-watch{grid-column:1/-1;display:flex;align-items:center;gap:15px;
+  .tile:nth-child(5){--tile-a:#f59e0b;--tile-b:#d97706}
+  .tile-watch .label{font-weight:800;color:#b42318}
+  .tile-wide{grid-column:1/-1;display:flex;align-items:center;gap:15px;
     padding-top:14px;padding-bottom:14px}
-  .tile-watch .label{margin-top:0;font-size:15.5px;font-weight:800;color:#b42318}
-  .tile-watch .label small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
+  .tile-wide .label{margin-top:0;font-size:15.5px;font-weight:800;color:var(--amber)}
+  .tile-wide .label small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
   .tile .num{font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.01em;
     font-variant-numeric:tabular-nums;color:var(--navy)}
   .tile .num small{font-size:15px;font-weight:700;color:var(--faint);margin-left:3px}
@@ -84,9 +85,9 @@
     display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
     color:var(--tile-b,#0a5c66);background:var(--accent-bg)}
   .tile:nth-child(2) .arrow{background:var(--blue-bg)}
-  .tile:nth-child(3) .arrow{background:var(--amber-bg)}
+  .tile:nth-child(3) .arrow{background:#fef3f2}
   .tile:nth-child(4) .arrow{background:var(--green-bg)}
-  .tile:nth-child(5) .arrow{background:#fef3f2}
+  .tile:nth-child(5) .arrow{background:var(--amber-bg)}
 
   /* ---------- Sticky controls ---------- */
   .controls{position:sticky;top:0;z-index:20;margin:0 -14px;padding:10px 14px 12px;
@@ -193,9 +194,9 @@
     header{padding:34px 16px 58px}
     .tile{padding:16px 13px 15px 16px}
     .tile .num{font-size:36px}
-    .tile-watch{grid-column:auto;display:block;padding-top:16px;padding-bottom:15px}
-    .tile-watch .label{margin-top:5px;font-size:13.5px}
-    .tile-watch .label small{display:none}
+    .tile-wide{grid-column:auto;display:block;padding-top:16px;padding-bottom:15px}
+    .tile-wide .label{margin-top:5px;font-size:13.5px}
+    .tile-wide .label small{display:none}
   }
   @media (max-width:420px){
     .detail{margin-left:16px}
@@ -384,11 +385,13 @@ function renderTiles() {
   const tiles = [
     { num: c.ordinary, label: "普通股處置中", action: () => { clearFilters(false); scrollToId("group-" + firstEnd(false)); } },
     { num: c.total, label: "含權證／可轉債", action: () => { clearFilters(true); scrollToId("group-" + firstEnd(true)); } },
-    { num: c.last_day, label: `${fmtDate(d.target_date)} 最後一天`, action: () => { clearFilters(false); scrollToId("group-" + d.target_date); } },
-    { num: c.exited, label: `${fmtDate(d.target_date)} 出關恢復交易`, action: () => { clearFilters(true); scrollToId("exited"); } },
     { num: c.watchlist ?? (d.watchlist || []).length, label: "即將進入處置警戒",
-      sub: "再列注意1次即達處置標準，點此前往", className: "tile-watch",
+      className: "tile-watch",
       action: () => { clearFilters(true); scrollToId("watchlist"); } },
+    { num: c.exited, label: `${fmtDate(d.target_date)} 出關恢復交易`, action: () => { clearFilters(true); scrollToId("exited"); } },
+    { num: c.last_day, label: `${fmtDate(d.target_date)} 最後一天`,
+      sub: "處置最後一天，點此前往", className: "tile-wide",
+      action: () => { clearFilters(false); scrollToId("group-" + d.target_date); } },
   ];
   const wrap = $("#tiles");
   wrap.innerHTML = "";
