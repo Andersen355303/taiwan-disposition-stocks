@@ -256,6 +256,106 @@
     .tile-wide .label{margin-top:5px;font-size:13.5px}
     .tile-wide .label small{display:none}
   }
+  /* ---------- Desktop RWD: larger type, wider layout ---------- */
+  @media (min-width:1024px){
+    body{font-size:17.5px}
+    header{padding:46px 32px 66px}
+    .header-inner,main,.controls .row,footer{max-width:1240px}
+    .eyebrow{font-size:13px;margin-bottom:12px}
+    h1{font-size:44px;margin-bottom:11px}
+    .subtitle{font-size:17.5px}
+    #updateBtn{padding:12px 22px;font-size:16px}
+    #updateBtn::before{font-size:19px}
+    main{margin-top:-40px;padding:0 24px 110px}
+    .tiles{gap:14px;margin-bottom:18px}
+    .tile{padding:22px 18px 20px 22px;border-radius:20px}
+    .tile::before{width:5px}
+    .tile .num{font-size:47px}
+    .tile .num small{font-size:17px}
+    .tile .label{font-size:15.5px;margin-top:8px}
+    .tile-wide{padding-top:22px;padding-bottom:20px}
+    .tile-wide .label{margin-top:8px;font-size:15.5px}
+    .tile .arrow{top:16px;right:16px;width:29px;height:29px;font-size:15px}
+    .controls{margin:0 -24px;padding:13px 24px 15px}
+    .controls .row{gap:10px}
+    .search-wrap{flex:1 1 260px;min-width:200px}
+    .search-wrap::before{left:16px;font-size:22px}
+    #search{padding:14px 18px 14px 45px;font-size:17px}
+    .chip{padding:13px 20px;font-size:15.5px;white-space:nowrap}
+    .toggle{gap:10px;padding:12px 17px;font-size:15.5px;white-space:nowrap}
+    .toggle input{width:42px;height:24px}
+    .toggle input::after{top:3px;width:18px;height:18px}
+    .toggle input:checked::after{left:21px}
+    #copyBtn{padding:13px 20px;font-size:15.5px;white-space:nowrap}
+    #shareImgBtn{padding:14px 22px;font-size:15.5px;white-space:nowrap}
+    section,.group{scroll-margin-top:158px}
+    section{margin-top:30px}
+    #watchlist{margin-top:24px}
+    #attention,.active-heading{margin-top:40px}
+    h2{gap:11px;font-size:22px;margin-bottom:14px}
+    h2::before{width:5px;height:24px}
+    h2 .count{font-size:14px;padding:5px 13px}
+    h2 .last-tag{font-size:13.5px;padding:3px 11px}
+    .watch-note{font-size:15px;margin-bottom:14px}
+    .conditions{padding:20px 24px 17px;margin-bottom:14px;border-radius:20px}
+    .conditions h3{font-size:17px;margin-bottom:11px}
+    .conditions h3 small{font-size:13.5px}
+    .conditions ul{gap:8px 28px}
+    .conditions li{padding-left:18px;font-size:15.5px}
+    .conditions li::before{top:11px;width:7px;height:7px}
+    .conditions p{margin-top:12px;font-size:13.5px}
+    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px}
+    .item{min-width:0;border-top:1px solid var(--line)}
+    .item:nth-child(-n+2){border-top:none}
+    .item:nth-child(even){border-left:1px solid var(--line)}
+    .item-head{gap:14px;padding:19px 20px}
+    .code{min-width:72px;font-size:18px}
+    .name{font-size:17.5px}
+    .meta{font-size:14px;margin-top:4px}
+    .badges{gap:6px}
+    .badge{font-size:13px;padding:4px 11px}
+    .chev{width:27px;height:27px;font-size:14px}
+    .detail{margin:0 20px 20px;padding:16px 18px;font-size:15px;line-height:1.8}
+    .empty,.status{padding:34px 24px;font-size:16px;border-radius:20px}
+    footer{padding:8px 24px 52px;font-size:14.5px}
+    #topBtn{right:28px;bottom:28px;padding:15px 23px;font-size:16px}
+    .modal{max-width:720px;border-radius:26px}
+    .modal-head{padding:20px 24px 12px}
+    .modal-head h2{font-size:20px}
+    .modal-close{width:40px;height:40px;font-size:19px}
+    .modal-img-wrap{padding:6px 24px}
+    .modal-note{padding:14px 24px 0;font-size:14.5px}
+    .modal-actions{gap:12px;padding:17px 24px 22px}
+    .modal-actions button{padding:16px 14px;font-size:16.5px}
+    #toast{bottom:104px;font-size:15.5px;padding:14px 20px}
+  }
+  @media (min-width:1280px){
+    .controls .row{flex-wrap:nowrap}
+    section,.group{scroll-margin-top:112px}
+  }
+  @media (min-width:1440px){
+    body{font-size:18.5px}
+    .header-inner,main,.controls .row,footer{max-width:1320px}
+    header{padding:54px 40px 72px}
+    h1{font-size:49px}
+    .subtitle{font-size:18.5px}
+    .tiles{gap:16px}
+    .tile{padding:25px 20px 23px 25px}
+    .tile .num{font-size:53px}
+    .tile .label,.tile-wide .label{font-size:16.5px}
+    #search{font-size:18px;padding-top:15px;padding-bottom:15px}
+    .chip,.toggle,#copyBtn,#shareImgBtn{font-size:16.5px}
+    h2{font-size:24px}
+    .watch-note{font-size:16px}
+    .conditions li{font-size:16.5px}
+    .item-head{padding:21px 23px}
+    .code{font-size:19.5px;min-width:78px}
+    .name{font-size:18.5px}
+    .meta{font-size:14.5px}
+    .badge{font-size:13.5px}
+    .detail{font-size:15.5px}
+    .modal{max-width:800px}
+  }
   @media (max-width:420px){
     .detail{margin-left:16px}
     .code{min-width:54px}
