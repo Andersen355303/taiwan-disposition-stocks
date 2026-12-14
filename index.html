@@ -123,6 +123,44 @@
     border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}
   #copyBtn:hover{background:#d3ecee}
   #copyBtn:active{transform:scale(.97)}
+  #shareImgBtn{border:none;color:#fff;background:linear-gradient(135deg,#0b3b57,#0a7c86);
+    border-radius:999px;padding:11px 18px;font-size:14px;font-weight:800;cursor:pointer;
+    box-shadow:0 8px 20px -8px rgba(10,92,102,.7);transition:transform .12s,filter .15s}
+  #shareImgBtn::before{content:"▣ ";font-weight:800}
+  #shareImgBtn:hover{filter:brightness(1.08)}
+  #shareImgBtn:active{transform:scale(.97)}
+  #shareImgBtn:disabled{opacity:.6;cursor:wait}
+
+  /* ---------- Image share preview ---------- */
+  .modal-backdrop{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;
+    justify-content:center;background:rgba(7,26,48,.62);backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);padding:14px}
+  .modal-backdrop.open{display:flex}
+  .modal{background:#fff;border-radius:22px;max-width:560px;width:100%;max-height:92dvh;
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .modal-head{display:flex;align-items:center;gap:10px;padding:16px 18px 10px}
+  .modal-head h2{margin:0;font-size:17px}
+  .modal-head h2::before{display:none}
+  .modal-close{margin-left:auto;border:none;background:#eef2f6;color:var(--muted);
+    width:34px;height:34px;border-radius:50%;font-size:17px;font-weight:800;cursor:pointer;flex:none}
+  .modal-img-wrap{overflow:auto;padding:4px 18px;background:#f4f8fb}
+  .modal-img-wrap img{display:block;width:100%;height:auto;border-radius:12px;
+    border:1px solid var(--line);background:#fff}
+  .modal-note{margin:0;padding:11px 18px 0;color:var(--muted);font-size:13px;line-height:1.65}
+  .modal-actions{display:flex;gap:10px;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+  .modal-actions button{flex:1;border-radius:999px;padding:14px 12px;font-size:15px;
+    font-weight:800;cursor:pointer;transition:transform .12s,filter .15s}
+  .modal-actions button:active{transform:scale(.97)}
+  #shareNativeBtn{border:none;color:#fff;background:linear-gradient(135deg,#06a94f,#06c755);
+    box-shadow:0 10px 22px -10px rgba(6,199,85,.8)}
+  #downloadImgBtn{border:1px solid #a9d8db;color:var(--teal-dark);background:var(--accent-bg)}
+  #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:70;
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:min(92vw,460px);
+    background:rgba(10,37,64,.94);color:#fff;border-radius:14px;padding:12px 17px;
+    font-size:14px;font-weight:600;line-height:1.55;text-align:center;
+    box-shadow:0 16px 36px -12px rgba(10,37,64,.6);transition:opacity .2s,transform .2s}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (min-width:680px){.modal-backdrop{align-items:center}}
 
   /* ---------- Sections & list ---------- */
   section{margin-top:22px;scroll-margin-top:132px}
@@ -256,6 +294,7 @@
       <button class="chip" type="button" data-market="上櫃" aria-pressed="false">上櫃</button>
       <label class="toggle"><input id="includeOthers" type="checkbox">含權證／可轉債</label>
       <button id="copyBtn" type="button">複製名單文字</button>
+      <button id="shareImgBtn" type="button">生成圖片分享</button>
     </div>
   </div>
 
@@ -264,6 +303,22 @@
 
 <footer id="footer"></footer>
 <button id="topBtn" type="button" aria-label="回到最上面">↑ 回到最上面</button>
+
+<div class="modal-backdrop" id="imgModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+    <div class="modal-head">
+      <h2 id="imgModalTitle">名單圖片預覽</h2>
+      <button class="modal-close" id="imgModalClose" type="button" aria-label="關閉預覽">✕</button>
+    </div>
+    <div class="modal-img-wrap"><img id="imgPreview" alt="台股處置股名單圖片預覽"></div>
+    <p class="modal-note">按「分享到 LINE／其他 App」可直接選 LINE 傳送。若分享或下載沒反應（例如在 LINE 內建瀏覽器），請長按上方圖片儲存後，再到 LINE 選照片傳送。</p>
+    <div class="modal-actions">
+      <button id="shareNativeBtn" type="button">分享到 LINE／其他 App</button>
+      <button id="downloadImgBtn" type="button">下載圖片</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -510,6 +565,328 @@ function copyText() {
   lines.push("", "資料來源：臺灣證券交易所、證券櫃檯買賣中心");
   return lines.join("\n");
 }
+/* ---------- Poster image generation & sharing ---------- */
+const POSTER_URL = "https://andersen355303.github.io/taiwan-disposition-stocks/";
+const POSTER_FONT = '"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
+let imgBlob = null, imgFile = null, imgObjectUrl = null, imgFileName = "";
+let toastTimer = null;
+function showToast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3600);
+}
+function rr(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+function trunc(ctx, text, maxW) {
+  const s = String(text ?? "");
+  if (ctx.measureText(s).width <= maxW) return s;
+  let lo = 0, hi = s.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (ctx.measureText(s.slice(0, mid) + "…").width <= maxW) lo = mid; else hi = mid - 1;
+  }
+  return s.slice(0, lo) + "…";
+}
+function buildPosterCanvas() {
+  const d = state.data, c = d.counts;
+  const W = 1080, PAD = 48, CW = W - PAD * 2;
+  const ordinaryActive = d.active.filter((r) => r.type === "普通股");
+  const groups = new Map();
+  for (const r of ordinaryActive) {
+    if (!groups.has(r.end)) groups.set(r.end, []);
+    groups.get(r.end).push(r);
+  }
+  const exitedOrdinary = d.exited.filter((r) => r.type === "普通股");
+  const watch = d.watchlist || [];
+  const attention = d.attention || [];
+  const attentionTop = attention.slice(0, 10);
+
+  // ---- Layout heights (shared by canvas sizing and drawing) ----
+  const headerH = 296, summaryH = 164, gap = 30;
+  const secHead = 86, secPadB = 32; // heading block + bottom padding inside a card
+  const watchH = secHead + (watch.length ? watch.length * 94 : 58) + secPadB;
+  const exitedNote = d.exited.length > exitedOrdinary.length;
+  const exitedH = secHead + (exitedOrdinary.length
+    ? Math.ceil(exitedOrdinary.length / 2) * 56 : 58) + (exitedNote ? 44 : 0) + secPadB;
+  let activeInner = 58;
+  if (ordinaryActive.length) {
+    activeInner = 0;
+    for (const rows of groups.values()) activeInner += 60 + Math.ceil(rows.length / 2) * 56;
+  }
+  const activeH = secHead + activeInner + secPadB;
+  const attentionH = secHead + (attentionTop.length
+    ? Math.ceil(attentionTop.length / 2) * 72 : 58) + 46 + secPadB;
+  const footerH = 148;
+  const H = headerH + 36 + summaryH + gap + watchH + gap + exitedH + gap
+    + activeH + gap + attentionH + 34 + footerH + 40;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  const F = (weight, size) => `${weight} ${size}px ${POSTER_FONT}`;
+  ctx.textBaseline = "alphabetic";
+
+  // Background
+  ctx.fillStyle = "#eef2f6"; ctx.fillRect(0, 0, W, H);
+
+  // Header
+  const grad = ctx.createLinearGradient(0, 0, W, headerH);
+  grad.addColorStop(0, "#071a30"); grad.addColorStop(.45, "#0a2540");
+  grad.addColorStop(.75, "#0b3b57"); grad.addColorStop(1, "#0a5c66");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, headerH);
+  ctx.fillStyle = "rgba(45,212,191,.16)";
+  ctx.beginPath(); ctx.arc(W - 90, -70, 230, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(59,130,246,.14)";
+  ctx.beginPath(); ctx.arc(30, headerH + 30, 190, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#2dd4bf";
+  ctx.beginPath(); ctx.arc(PAD + 8, 72, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#8fe3dc"; ctx.font = F(700, 26);
+  ctx.fillText("T A I W A N   S T O C K   A L E R T", PAD + 30, 82);
+  ctx.fillStyle = "#ffffff"; ctx.font = F(800, 72);
+  ctx.fillText("台股處置股名單", PAD, 172);
+  ctx.fillStyle = "rgba(226,240,248,.94)"; ctx.font = F(600, 35);
+  ctx.fillText(trunc(ctx, `${fmtFull(d.target_date)} 處置名單・依 ${fmtFull(d.announcement_date)} 盤後公告`, CW), PAD, 232);
+  ctx.fillStyle = "rgba(143,227,220,.95)"; ctx.font = F(600, 27);
+  ctx.fillText("即將處置警戒・出關・處置中・注意股，一張圖看完", PAD, 274);
+
+  let y = headerH + 36;
+
+  // Summary cards
+  const summary = [
+    { num: c.ordinary, lines: ["普通股", "處置中"], color: "#0e7c86" },
+    { num: c.watchlist ?? watch.length, lines: ["即將進入", "處置警戒"], color: "#d92d20" },
+    { num: c.exited, lines: ["出關", "恢復交易"], color: "#027a48" },
+    { num: c.last_day, lines: ["處置", "最後一天"], color: "#d97706" },
+    { num: c.attention ?? attention.length, lines: ["注意股", ""], color: "#ea580c" },
+  ];
+  const cardGap = 14, cardW = (CW - cardGap * 4) / 5;
+  summary.forEach((s, i) => {
+    const x = PAD + i * (cardW + cardGap);
+    ctx.fillStyle = "#ffffff"; rr(ctx, x, y, cardW, summaryH, 22); ctx.fill();
+    ctx.fillStyle = s.color; rr(ctx, x, y, cardW, 10, 5); ctx.fill();
+    ctx.fillRect(x, y + 6, cardW, 6);
+    ctx.fillStyle = "#0a2540"; ctx.font = F(800, 56); ctx.textAlign = "center";
+    const numW = ctx.measureText(String(s.num)).width;
+    ctx.fillText(String(s.num), x + cardW / 2 - 14, y + 82);
+    ctx.fillStyle = "#8496ab"; ctx.font = F(700, 24);
+    ctx.textAlign = "left";
+    ctx.fillText("檔", x + cardW / 2 - 14 + numW / 2 + 22, y + 82);
+    ctx.fillStyle = "#5b6b7f"; ctx.font = F(700, 26); ctx.textAlign = "center";
+    ctx.fillText(s.lines[0], x + cardW / 2, y + 122);
+    if (s.lines[1]) ctx.fillText(s.lines[1], x + cardW / 2, y + 152);
+    ctx.textAlign = "left";
+  });
+  y += summaryH + gap;
+
+  // Section helpers
+  function sectionCard(top, h, accent) {
+    ctx.fillStyle = "rgba(10,37,64,.08)"; rr(ctx, PAD, top + 5, CW, h, 26); ctx.fill();
+    ctx.fillStyle = "#ffffff"; rr(ctx, PAD, top, CW, h, 26); ctx.fill();
+    ctx.fillStyle = accent; rr(ctx, PAD + 34, top + 30, 8, 42, 4); ctx.fill();
+  }
+  function sectionTitle(top, title, countText, accent, pillBg) {
+    ctx.fillStyle = "#0a2540"; ctx.font = F(800, 40);
+    ctx.fillText(trunc(ctx, title, CW - 260), PAD + 60, top + 66);
+    ctx.font = F(700, 26);
+    const pw = ctx.measureText(countText).width + 36;
+    ctx.fillStyle = pillBg; rr(ctx, PAD + CW - 34 - pw, top + 28, pw, 46, 23); ctx.fill();
+    ctx.fillStyle = accent; ctx.textAlign = "center";
+    ctx.fillText(countText, PAD + CW - 34 - pw / 2, top + 61);
+    ctx.textAlign = "left";
+  }
+  function stockCell(x, top, w, row, extra) {
+    ctx.fillStyle = "#0a2540"; ctx.font = F(800, 32);
+    ctx.fillText(row.code, x, top + 36);
+    const codeW = ctx.measureText(row.code).width;
+    ctx.fillStyle = "#8496ab"; ctx.font = F(600, 24);
+    const tag = extra || row.market;
+    const tagW = ctx.measureText(tag).width;
+    ctx.fillText(tag, x + w - tagW, top + 35);
+    ctx.fillStyle = "#0f1f33"; ctx.font = F(700, 32);
+    ctx.fillText(trunc(ctx, row.name, w - codeW - tagW - 34), x + codeW + 16, top + 36);
+  }
+  function twoCol(top, rows, rowH, drawCell) {
+    const colW = (CW - 68 - 36) / 2;
+    rows.forEach((row, i) => {
+      const x = PAD + 34 + (i % 2) * (colW + 36);
+      drawCell(x, top + Math.floor(i / 2) * rowH, colW, row);
+    });
+  }
+  function emptyText(top, text) {
+    ctx.fillStyle = "#8496ab"; ctx.font = F(600, 29); ctx.textAlign = "center";
+    ctx.fillText(text, W / 2, top + 38); ctx.textAlign = "left";
+  }
+
+  // Watchlist
+  sectionCard(y, watchH, "#d92d20");
+  sectionTitle(y, "即將進入處置警戒", `${watch.length} 檔`, "#b42318", "#fef3f2");
+  if (!watch.length) {
+    emptyText(y + secHead, "目前沒有警戒名單");
+  } else {
+    watch.forEach((row, i) => {
+      const top = y + secHead + i * 94;
+      if (i) { ctx.fillStyle = "#f3e3e1"; ctx.fillRect(PAD + 34, top - 8, CW - 68, 2); }
+      ctx.fillStyle = "#d92d20";
+      ctx.beginPath(); ctx.arc(PAD + 46, top + 28, 7, 0, Math.PI * 2); ctx.fill();
+      stockCell(PAD + 70, top, CW - 104, row,
+        row.type !== "普通股" ? `${row.market}・${row.type}` : row.market);
+      ctx.fillStyle = "#8a5a56"; ctx.font = F(600, 26);
+      ctx.fillText(trunc(ctx, (row.rules || [])[0] || "再列注意1次即達處置標準", CW - 104),
+        PAD + 70, top + 74);
+    });
+  }
+  y += watchH + gap;
+
+  // Exited
+  sectionCard(y, exitedH, "#027a48");
+  sectionTitle(y, `${fmtDate(d.target_date)} 出關・恢復一般交易`,
+    `${exitedOrdinary.length} 檔`, "#027a48", "#e9f9f0");
+  if (!exitedOrdinary.length) {
+    emptyText(y + secHead, "目前沒有出關名單");
+  } else {
+    twoCol(y + secHead, exitedOrdinary, 56, (x, top, w, row) => stockCell(x, top, w, row));
+  }
+  if (exitedNote) {
+    ctx.fillStyle = "#8496ab"; ctx.font = F(600, 25);
+    ctx.fillText(`（含權證／可轉債共 ${d.exited.length} 檔，完整名單見網頁）`,
+      PAD + 34, y + exitedH - 34);
+  }
+  y += exitedH + gap;
+
+  // Active disposition, ordinary, grouped by end date
+  sectionCard(y, activeH, "#0e7c86");
+  sectionTitle(y, "處置中名單（普通股）", `${ordinaryActive.length} 檔`, "#0a5c66", "#e6f4f5");
+  if (!ordinaryActive.length) {
+    emptyText(y + secHead, "目前沒有處置中的普通股");
+  } else {
+    let top = y + secHead;
+    for (const [end, rows] of groups) {
+      ctx.fillStyle = "#0a5c66"; ctx.font = F(800, 33);
+      ctx.fillText(fmtDate(end), PAD + 34, top + 38);
+      let hx = PAD + 34 + ctx.measureText(fmtDate(end)).width + 16;
+      if (end === d.target_date) {
+        ctx.font = F(800, 24);
+        const tw = ctx.measureText("最後一天").width + 28;
+        ctx.fillStyle = "#fef3e2"; rr(ctx, hx, top + 6, tw, 40, 20); ctx.fill();
+        ctx.fillStyle = "#b45309"; ctx.textAlign = "center";
+        ctx.fillText("最後一天", hx + tw / 2, top + 34); ctx.textAlign = "left";
+        hx += tw + 14;
+      }
+      ctx.fillStyle = "#8496ab"; ctx.font = F(600, 25);
+      ctx.fillText(`${rows.length} 檔`, hx, top + 37);
+      top += 60;
+      twoCol(top, rows, 56, (x, t, w, row) => stockCell(x, t, w, row,
+        row.starts_on_target ? `${row.market}・今日起` : row.market));
+      top += Math.ceil(rows.length / 2) * 56;
+    }
+  }
+  y += activeH + gap;
+
+  // Attention top 10
+  sectionCard(y, attentionH, "#ea580c");
+  sectionTitle(y, `${fmtDate(d.announcement_date)} 注意股（最接近處置前 ${attentionTop.length} 檔）`,
+    `共 ${attention.length} 檔`, "#c2410c", "#fff4ed");
+  if (!attentionTop.length) {
+    emptyText(y + secHead, "目前沒有注意股名單");
+  } else {
+    twoCol(y + secHead, attentionTop, 72, (x, top, w, row) => {
+      stockCell(x, top, w, row, row.market);
+      const c2 = row.counts || {};
+      const sub = [(row.clause_labels || []).join("・"),
+        `近10日 ${c2.last10 ?? 0} 次・近30日 ${c2.last30 ?? 0} 次`,
+        row.in_watchlist ? "警戒" : "", row.under_disposition ? "處置中" : ""]
+        .filter(Boolean).join("・");
+      ctx.fillStyle = "#9a6a4a"; ctx.font = F(600, 24);
+      ctx.fillText(trunc(ctx, sub, w), x, top + 66);
+    });
+  }
+  ctx.fillStyle = "#8496ab"; ctx.font = F(600, 25);
+  ctx.fillText(`注意股共 ${attention.length} 檔，完整名單與款別見網頁`, PAD + 34, y + attentionH - 34);
+  y += attentionH + 34;
+
+  // Footer
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#0a5c66"; ctx.font = F(800, 30);
+  ctx.fillText(POSTER_URL, W / 2, y + 38);
+  ctx.fillStyle = "#5b6b7f"; ctx.font = F(600, 26);
+  ctx.fillText("每日盤後自動更新・資料來源：臺灣證券交易所、證券櫃檯買賣中心", W / 2, y + 82);
+  ctx.fillStyle = "#8496ab"; ctx.font = F(600, 24);
+  ctx.fillText("實際處置期間與措施以官方公告為準", W / 2, y + 120);
+  ctx.textAlign = "left";
+  return canvas;
+}
+function openImgModal() {
+  const m = $("#imgModal");
+  m.classList.add("open");
+  m.setAttribute("aria-hidden", "false");
+}
+function closeImgModal() {
+  const m = $("#imgModal");
+  m.classList.remove("open");
+  m.setAttribute("aria-hidden", "true");
+}
+async function generateImage() {
+  if (!state.data) { showToast("名單還在載入中，請稍等一下再試"); return; }
+  const btn = $("#shareImgBtn");
+  btn.disabled = true;
+  const oldText = btn.textContent;
+  btn.textContent = "圖片生成中…";
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const canvas = buildPosterCanvas();
+    imgBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!imgBlob) throw new Error("圖片生成失敗");
+    imgFileName = `台股處置股名單_${state.data.target_date}.png`;
+    imgFile = new File([imgBlob], imgFileName, { type: "image/png" });
+    if (imgObjectUrl) URL.revokeObjectURL(imgObjectUrl);
+    imgObjectUrl = URL.createObjectURL(imgBlob);
+    $("#imgPreview").src = imgObjectUrl;
+    openImgModal();
+  } catch (err) {
+    showToast("圖片生成失敗，請再試一次");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+}
+async function shareImage() {
+  if (!imgFile) return;
+  const shareData = {
+    files: [imgFile],
+    title: "台股處置股名單",
+    text: `台股處置股名單 ${fmtFull(state.data.target_date)}\n${POSTER_URL}`,
+  };
+  if (navigator.canShare && navigator.canShare({ files: [imgFile] })) {
+    try {
+      await navigator.share(shareData);
+    } catch (err) {
+      if (err && err.name === "AbortError") return; // user cancelled
+      showToast("分享沒成功，請改用下載圖片，或長按圖片儲存後傳到 LINE");
+    }
+  } else {
+    showToast("這個瀏覽器不支援直接分享圖片，請下載圖片，或長按圖片儲存後傳到 LINE");
+  }
+}
+function downloadImage() {
+  if (!imgObjectUrl) return;
+  const a = document.createElement("a");
+  a.href = imgObjectUrl;
+  a.download = imgFileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast("圖片已下載，請到 LINE 選照片傳送；若沒有下載，請長按圖片儲存");
+}
 async function load() {
   const resp = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
   if (!resp.ok) throw new Error("data.json " + resp.status);
@@ -545,6 +922,16 @@ $("#copyBtn").addEventListener("click", async (e) => {
     e.target.textContent = "複製失敗，請長按選取";
   }
   setTimeout(() => { e.target.textContent = "複製名單文字"; }, 2000);
+});
+$("#shareImgBtn").addEventListener("click", generateImage);
+$("#shareNativeBtn").addEventListener("click", shareImage);
+$("#downloadImgBtn").addEventListener("click", downloadImage);
+$("#imgModalClose").addEventListener("click", closeImgModal);
+$("#imgModal").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closeImgModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeImgModal();
 });
 const topBtn = $("#topBtn");
 window.addEventListener("scroll", () => {
