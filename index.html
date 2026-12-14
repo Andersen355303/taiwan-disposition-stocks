@@ -72,6 +72,8 @@
   .tile:nth-child(3){--tile-a:#f04438;--tile-b:#b42318}
   .tile:nth-child(4){--tile-a:#12b76a;--tile-b:#027a48}
   .tile:nth-child(5){--tile-a:#f59e0b;--tile-b:#d97706}
+  .tile:nth-child(6){--tile-a:#f97316;--tile-b:#c2410c}
+  .tile-attention .label{font-weight:800;color:#c2410c}
   .tile-watch .label{font-weight:800;color:#b42318}
   .tile-wide{grid-column:1/-1;display:flex;align-items:center;gap:15px;
     padding-top:14px;padding-bottom:14px}
@@ -88,6 +90,7 @@
   .tile:nth-child(3) .arrow{background:#fef3f2}
   .tile:nth-child(4) .arrow{background:var(--green-bg)}
   .tile:nth-child(5) .arrow{background:var(--amber-bg)}
+  .tile:nth-child(6) .arrow{background:#fff4ed}
 
   /* ---------- Sticky controls ---------- */
   .controls{position:sticky;top:0;z-index:20;margin:0 -14px;padding:10px 14px 12px;
@@ -130,11 +133,16 @@
     background:linear-gradient(180deg,#0e7c86,#0a5c66)}
   #exited h2::before{background:linear-gradient(180deg,#12b76a,#027a48)}
   #watchlist h2::before{background:linear-gradient(180deg,#f04438,#b42318)}
+  #attention h2::before{background:linear-gradient(180deg,#f97316,#c2410c)}
   h2 .count{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--teal-dark);
     background:var(--accent-bg);border:1px solid #c8e4e6;border-radius:999px;padding:3px 10px;
     font-variant-numeric:tabular-nums;white-space:nowrap}
   #exited h2 .count{color:var(--green);background:var(--green-bg);border-color:#bfe9d2}
   #watchlist h2 .count{color:#b42318;background:#fef3f2;border-color:#fecdca}
+  #attention h2 .count{color:#c2410c;background:#fff4ed;border-color:#ffd6ae}
+  #attention{margin-top:30px}
+  #attention .list{border-color:#ffd6ae;box-shadow:0 1px 2px rgba(194,65,12,.05),0 10px 26px -14px rgba(194,65,12,.32)}
+  .b-attn{background:#fff4ed;color:#c2410c;border-color:#ffd6ae}
   /* Promoted sections sit at the top, right under the controls */
   #watchlist{margin-top:18px}
   #watchlist .list{border-color:#f5c6c2;box-shadow:0 1px 2px rgba(180,35,24,.05),0 10px 26px -14px rgba(180,35,24,.35)}
@@ -200,11 +208,12 @@
   #topBtn:active{transform:scale(.95)}
 
   @media (min-width:680px){
-    .tiles{grid-template-columns:repeat(5,1fr);gap:11px}
+    .tiles{grid-template-columns:repeat(6,1fr);gap:10px}
     h1{font-size:34px}
     header{padding:34px 16px 58px}
-    .tile{padding:16px 13px 15px 16px}
-    .tile .num{font-size:36px}
+    .tile{padding:16px 11px 15px 14px}
+    .tile .num{font-size:32px}
+    .tile .label{font-size:12.5px}
     .tile-wide{grid-column:auto;display:block;padding-top:16px;padding-bottom:15px}
     .tile-wide .label{margin-top:5px;font-size:13.5px}
     .tile-wide .label small{display:none}
@@ -329,6 +338,33 @@ function watchItemHtml(row) {
     <div class="detail">${esc(detail)}</div>
   </div>`;
 }
+function attentionItemHtml(row) {
+  const c = row.counts || {};
+  const clauses = (row.clause_labels || []).join("・");
+  const detail = [
+    clauses ? `注意款別：${clauses}` : "",
+    `連續第一款 ${c.consecutive_clause1 ?? 0} 日・連續注意 ${c.consecutive_attention ?? 0} 日・近5日 ${c.last5 ?? 0} 次・近10日 ${c.last10 ?? 0} 次・近30日 ${c.last30 ?? 0} 次`,
+    row.in_watchlist ? "已列入即將進入處置警戒：再列注意1次即達處置標準" : "",
+    row.under_disposition ? "目前處置中" : "",
+    row.reason || "",
+  ].filter(Boolean).join("\n");
+  const meta = [clauses,
+    `近10日 ${c.last10 ?? 0} 次・近30日 ${c.last30 ?? 0} 次`].filter(Boolean).join("・");
+  return `<div class="item">
+    <button class="item-head" type="button" aria-expanded="false">
+      <span class="code">${esc(row.code)}</span>
+      <span><span class="name">${esc(row.name)}</span>
+      <div class="meta">${esc(meta)}</div></span>
+      <span class="badges"><span class="badge b-market">${esc(row.market)}</span>${
+        row.type !== "普通股" ? `<span class="badge b-market">${esc(row.type)}</span>` : ""
+      }${row.in_watchlist ? `<span class="badge b-watch">警戒</span>` : ""
+      }${row.under_disposition ? `<span class="badge b-repeat">處置中</span>` : ""
+      }<span class="badge b-attn">注意</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="detail">${esc(detail)}</div>
+  </div>`;
+}
 function render() {
   const data = state.data;
   if (!data) return;
@@ -375,6 +411,14 @@ function render() {
       <h2>${fmtDate(end)}${end === data.target_date ? `<span class="last-tag">最後一天</span>` : ""}<span class="count">${rows.length} 檔</span></h2>
       <div class="list">${rows.map(itemHtml).join("")}</div></section>`;
   }
+  const attention = (data.attention || []).filter(visible);
+  html += `<section id="attention">
+    <h2>${fmtDate(data.announcement_date)} 注意股名單<span class="count">${attention.length} 檔</span></h2>
+    <p class="watch-note">以下為 ${fmtDate(data.announcement_date)} 被列為注意的證券（上市＋上櫃），依接近處置標準的程度排序；點開可看注意款別、累計次數與原因。標「警戒」者再列注意1次即達處置標準。</p>
+    ${attention.length
+      ? `<div class="list">${attention.map(attentionItemHtml).join("")}</div>`
+      : `<div class="empty">沒有符合條件的注意股</div>`}
+  </section>`;
   $("#content").innerHTML = html;
   document.querySelectorAll(".item-head").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -411,8 +455,10 @@ function renderTiles() {
       action: () => { clearFilters(true); scrollToId("watchlist"); } },
     { num: c.exited, label: `${fmtDate(d.target_date)} 出關恢復交易`, action: () => { clearFilters(true); scrollToId("exited"); } },
     { num: c.last_day, label: `${fmtDate(d.target_date)} 最後一天`,
-      sub: "處置最後一天，點此前往", className: "tile-wide",
       action: () => { clearFilters(false); scrollToId("group-" + d.target_date); } },
+    { num: c.attention ?? (d.attention || []).length, label: "注意股",
+      className: "tile-attention",
+      action: () => { clearFilters(true); scrollToId("attention"); } },
   ];
   const wrap = $("#tiles");
   wrap.innerHTML = "";
@@ -453,6 +499,13 @@ function copyText() {
   for (const [end, rows] of groups) {
     lines.push("", `${fmtDate(end)}：`);
     for (const r of rows) lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}）`);
+  }
+  if ((d.attention || []).length) {
+    lines.push("", `${fmtDate(d.announcement_date)} 注意股名單（共 ${d.attention.length} 檔）：`);
+    for (const r of d.attention) {
+      const clauses = (r.clause_labels || []).join("・");
+      lines.push(`${r.code} ${r.name}（${r.market}${r.type !== "普通股" ? "・" + r.type : ""}${clauses ? "・" + clauses : ""}${r.in_watchlist ? "・警戒" : ""}${r.under_disposition ? "・處置中" : ""}）`);
+    }
   }
   lines.push("", "資料來源：臺灣證券交易所、證券櫃檯買賣中心");
   return lines.join("\n");
