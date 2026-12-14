@@ -99,10 +99,31 @@
   .search-wrap{position:relative;flex:1 1 190px}
   .search-wrap::before{content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-54%);
     font-size:19px;color:var(--faint);pointer-events:none}
-  #search{width:100%;padding:12px 14px 12px 38px;border:1px solid var(--line);
+  #search{width:100%;padding:12px 42px 12px 38px;border:1px solid var(--line);
     border-radius:999px;font-size:16px;background:#fff;color:var(--text);
     box-shadow:0 1px 3px rgba(10,37,64,.06);outline:none;transition:border-color .15s,box-shadow .15s}
   #search:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,134,.16)}
+  #search::-webkit-search-cancel-button{display:none}
+  #searchClear{position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border:none;border-radius:50%;background:#eef2f6;color:var(--muted);
+    font-size:15px;font-weight:800;line-height:1;cursor:pointer;display:none;
+    align-items:center;justify-content:center;padding:0}
+  #searchClear:hover{background:#dde6ef;color:var(--text)}
+  body.searching #searchClear{display:flex}
+  /* While searching, hide the summary tiles so only matching sections show */
+  body.searching .tiles{display:none}
+  body.searching main{margin-top:-34px}
+  .search-status{display:none;max-width:920px;margin:10px auto 0;align-items:center;gap:10px;
+    flex-wrap:wrap;font-size:13.5px;color:var(--muted);line-height:1.55}
+  body.searching .search-status{display:flex}
+  .search-status b{color:var(--navy)}
+  .search-status .hidden-note{color:var(--amber);font-weight:600}
+  .clear-search-btn{margin-left:auto;border:1px solid #a9d8db;color:var(--teal-dark);
+    background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;
+    cursor:pointer;white-space:nowrap;transition:background .15s}
+  .clear-search-btn:hover{background:var(--accent-bg)}
+  .search-empty{margin-top:18px}
+  .search-empty .clear-search-btn{margin:14px auto 0;display:block;padding:9px 20px;font-size:14px}
   .chip{border:1px solid var(--line);background:#fff;border-radius:999px;
     padding:10px 16px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;
     transition:all .15s}
@@ -260,7 +281,11 @@
   @media (min-width:1024px){
     body{font-size:17.5px}
     header{padding:46px 32px 66px}
-    .header-inner,main,.controls .row,footer{max-width:1240px}
+    .header-inner,main,.controls .row,.search-status,footer{max-width:1240px}
+    body.searching main{margin-top:-40px}
+    .search-status{font-size:15px;margin-top:12px}
+    .clear-search-btn{font-size:14px;padding:8px 17px}
+    #searchClear{width:34px;height:34px;font-size:16px;right:8px}
     .eyebrow{font-size:13px;margin-bottom:12px}
     h1{font-size:44px;margin-bottom:11px}
     .subtitle{font-size:17.5px}
@@ -335,7 +360,7 @@
   }
   @media (min-width:1440px){
     body{font-size:18.5px}
-    .header-inner,main,.controls .row,footer{max-width:1320px}
+    .header-inner,main,.controls .row,.search-status,footer{max-width:1320px}
     header{padding:54px 40px 72px}
     h1{font-size:49px}
     .subtitle{font-size:18.5px}
@@ -388,6 +413,7 @@
     <div class="row">
       <div class="search-wrap">
         <input id="search" type="search" placeholder="搜尋代號或股名" aria-label="搜尋代號或股名">
+        <button id="searchClear" type="button" aria-label="清除搜尋">✕</button>
       </div>
       <button class="chip" type="button" data-market="全部" aria-pressed="true">全部</button>
       <button class="chip" type="button" data-market="上市" aria-pressed="false">上市</button>
@@ -395,6 +421,10 @@
       <label class="toggle"><input id="includeOthers" type="checkbox">含權證／可轉債</label>
       <button id="copyBtn" type="button">複製名單文字</button>
       <button id="shareImgBtn" type="button">生成圖片分享</button>
+    </div>
+    <div class="search-status" id="searchStatus" role="status" aria-live="polite">
+      <span id="searchStatusText"></span>
+      <button class="clear-search-btn" type="button" data-clear-search>清除搜尋</button>
     </div>
   </div>
 
@@ -439,11 +469,19 @@ function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+function matchesQuery(row) {
+  return !state.query || row.code.includes(state.query) || row.name.includes(state.query);
+}
 function visible(row) {
   if (!state.includeOthers && row.type !== "普通股") return false;
   if (state.market !== "全部" && row.market !== state.market) return false;
-  if (state.query && !(row.code.includes(state.query) || row.name.includes(state.query))) return false;
-  return true;
+  return matchesQuery(row);
+}
+function clearSearch(focus) {
+  state.query = "";
+  $("#search").value = "";
+  render();
+  if (focus) $("#search").focus();
 }
 function badges(row) {
   let out = `<span class="badge b-market">${esc(row.market)}</span>`;
@@ -465,12 +503,7 @@ function itemHtml(row) {
     <div class="detail">${esc(row.detail || row.reason || "")}</div>
   </div>`;
 }
-function watchVisible(row) {
-  if (!state.includeOthers && row.type !== "普通股") return false;
-  if (state.market !== "全部" && row.market !== state.market) return false;
-  if (state.query && !(row.code.includes(state.query) || row.name.includes(state.query))) return false;
-  return true;
-}
+function watchVisible(row) { return visible(row); }
 function watchItemHtml(row) {
   const c = row.counts || {};
   const detail = [
@@ -521,21 +554,50 @@ function attentionItemHtml(row) {
   </div>`;
 }
 function render() {
+  const searching = state.query.length > 0;
+  document.body.classList.toggle("searching", searching);
   const data = state.data;
   if (!data) return;
+  const watch = (data.watchlist || []).filter(visible);
+  const exited = data.exited.filter(visible);
   const active = data.active.filter(visible);
+  const attention = (data.attention || []).filter(visible);
   const groups = new Map();
   for (const row of active) {
     if (!groups.has(row.end)) groups.set(row.end, []);
     groups.get(row.end).push(row);
   }
+  // Search status: count unique securities among visible matches, and note
+  // matches hidden only by the market filter / warrant toggle.
+  if (searching) {
+    const key = (r) => r.market + "|" + r.code;
+    const visibleKeys = new Set([...watch, ...exited, ...active, ...attention].map(key));
+    const allMatchKeys = new Set(
+      [...(data.watchlist || []), ...data.exited, ...data.active, ...(data.attention || [])]
+        .filter(matchesQuery).map(key));
+    const hiddenCount = [...allMatchKeys].filter((k) => !visibleKeys.has(k)).length;
+    $("#searchStatusText").innerHTML =
+      `搜尋「<b>${esc(state.query)}</b>」：共 <b>${visibleKeys.size}</b> 檔符合` +
+      (hiddenCount
+        ? ` <span class="hidden-note">（另有 ${hiddenCount} 檔因目前篩選未顯示，可切換「全部」或開啟「含權證／可轉債」）</span>`
+        : "");
+  }
+  // While searching, only sections/groups with matching rows are shown;
+  // the tiles, 處置條件 box and section notes are hidden to cut clutter.
+  let html = "";
+  if (searching && !watch.length && !exited.length && !active.length && !attention.length) {
+    html = `<div class="empty search-empty">找不到符合「${esc(state.query)}」的股票
+      <button class="clear-search-btn" type="button" data-clear-search>清除搜尋</button></div>`;
+    $("#content").innerHTML = html;
+    bindContentButtons();
+    return;
+  }
   // Readers care most about who is about to enter disposition and who just
   // exited, so those two sections come first, then the disposition list.
-  let html = "";
-  const watch = (data.watchlist || []).filter(watchVisible);
-  html += `<section id="watchlist">
+  if (!searching || watch.length) {
+    html += `<section id="watchlist">
     <h2>即將進入處置警戒<span class="count">${watch.length} 檔</span></h2>
-    <p class="watch-note">以下證券若 ${fmtDate(data.target_date)} 再被列為注意（納入處置計算的第一款至第八款），即達處置標準。依證交所／櫃買中心「公布注意累計次數可能達處置標準」名單與注意公告次數整理，實際是否處置以官方公告為準。</p>
+    ${searching ? "" : `<p class="watch-note">以下證券若 ${fmtDate(data.target_date)} 再被列為注意（納入處置計算的第一款至第八款），即達處置標準。依證交所／櫃買中心「公布注意累計次數可能達處置標準」名單與注意公告次數整理，實際是否處置以官方公告為準。</p>
     <div class="conditions">
       <h3>處置條件<small>上市／上櫃相同，符合任一項即公布處置</small></h3>
       <ul>
@@ -545,42 +607,53 @@ function render() {
         <li><b>最近30個營業日內12日</b>列注意（第一款至第八款）</li>
       </ul>
       <p>第九款以後注意不納入處置計算；交易異常嚴重時，監視業務督導會報亦可決議處置，實際以官方公告為準。</p>
-    </div>
+    </div>`}
     ${watch.length
       ? `<div class="list">${watch.map(watchItemHtml).join("")}</div>`
       : `<div class="empty">沒有符合條件的警戒名單</div>`}
   </section>`;
-  const exited = data.exited.filter(visible);
-  html += `<section id="exited">
+  }
+  if (!searching || exited.length) {
+    html += `<section id="exited">
     <h2>${fmtDate(data.target_date)} 出關・恢復一般交易<span class="count">${exited.length} 檔</span></h2>
     ${exited.length
       ? `<div class="list">${exited.map(itemHtml).join("")}</div>`
       : `<div class="empty">沒有符合條件的出關名單</div>`}
   </section>`;
-  html += `<h2 class="active-heading">處置中名單<span class="count">${active.length} 檔</span></h2>`;
-  if (!active.length) {
-    html += `<div class="empty">沒有符合條件的處置股</div>`;
   }
-  for (const [end, rows] of groups) {
-    html += `<section class="group" id="group-${end}">
+  if (!searching || active.length) {
+    html += `<h2 class="active-heading">處置中名單<span class="count">${active.length} 檔</span></h2>`;
+    if (!active.length) {
+      html += `<div class="empty">沒有符合條件的處置股</div>`;
+    }
+    for (const [end, rows] of groups) {
+      html += `<section class="group" id="group-${end}">
       <h2>${fmtDate(end)}${end === data.target_date ? `<span class="last-tag">最後一天</span>` : ""}<span class="count">${rows.length} 檔</span></h2>
       <div class="list">${rows.map(itemHtml).join("")}</div></section>`;
+    }
   }
-  const attention = (data.attention || []).filter(visible);
-  html += `<section id="attention">
+  if (!searching || attention.length) {
+    html += `<section id="attention">
     <h2>${fmtDate(data.announcement_date)} 注意股名單<span class="count">${attention.length} 檔</span></h2>
-    <p class="watch-note">以下為 ${fmtDate(data.announcement_date)} 被列為注意的證券（上市＋上櫃），依接近處置標準的程度排序；點開可看注意款別、累計次數與原因。標「警戒」者再列注意1次即達處置標準。</p>
+    ${searching ? "" : `<p class="watch-note">以下為 ${fmtDate(data.announcement_date)} 被列為注意的證券（上市＋上櫃），依接近處置標準的程度排序；點開可看注意款別、累計次數與原因。標「警戒」者再列注意1次即達處置標準。</p>`}
     ${attention.length
       ? `<div class="list">${attention.map(attentionItemHtml).join("")}</div>`
       : `<div class="empty">沒有符合條件的注意股</div>`}
   </section>`;
+  }
   $("#content").innerHTML = html;
+  bindContentButtons();
+}
+function bindContentButtons() {
   document.querySelectorAll(".item-head").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = btn.parentElement;
       const open = item.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(open));
     });
+  });
+  document.querySelectorAll("#content [data-clear-search]").forEach((btn) => {
+    btn.addEventListener("click", () => clearSearch(true));
   });
 }
 function scrollToId(id) {
@@ -1003,6 +1076,13 @@ async function load() {
 }
 $("#updateBtn").addEventListener("click", () => location.reload());
 $("#search").addEventListener("input", (e) => { state.query = e.target.value.trim(); render(); });
+$("#search").addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && state.query) { e.stopPropagation(); clearSearch(true); }
+});
+$("#searchClear").addEventListener("click", () => clearSearch(true));
+document.querySelectorAll("#searchStatus [data-clear-search]").forEach((btn) => {
+  btn.addEventListener("click", () => clearSearch(true));
+});
 document.querySelectorAll("[data-market]").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.market = btn.dataset.market;
