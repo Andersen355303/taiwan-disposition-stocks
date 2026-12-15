@@ -49,7 +49,7 @@ def fetch_json(url):
 
 def parse_roc_date(text):
     """Parse ROC dates like 115/12/14, 1151214, 115/12/14~115/12/18 parts."""
-    text = text.strip()
+    text = text.strip().lstrip("*").strip()
     m = re.fullmatch(r"(\d{2,3})[/.](\d{1,2})[/.](\d{1,2})", text)
     if m:
         y, mo, d = (int(x) for x in m.groups())
