@@ -1,7 +1,7 @@
 {
-  "target_date": "2026-12-15",
-  "announcement_date": "2026-12-14",
-  "generated_at": "2026-12-14T20:10:31+08:00",
+  "target_date": "2026-12-16",
+  "announcement_date": "2026-12-15",
+  "generated_at": "2026-12-15T19:25:14+08:00",
   "sources": [
     {
       "name": "臺灣證券交易所",
@@ -13,74 +13,14 @@
     }
   ],
   "counts": {
-    "ordinary": 13,
-    "total": 21,
-    "last_day": 4,
-    "exited": 3,
-    "watchlist": 6,
-    "attention": 41
+    "ordinary": 12,
+    "total": 20,
+    "last_day": 3,
+    "exited": 4,
+    "watchlist": 7,
+    "attention": 36
   },
   "active": [
-    {
-      "market": "上櫃",
-      "code": "3441",
-      "name": "聯一光",
-      "type": "普通股",
-      "announcement_date": "2026-12-04",
-      "start": "2026-12-07",
-      "end": "2026-12-15",
-      "repeat": true,
-      "starts_on_target": false,
-      "last_day": true,
-      "reason": "連續5個營業日及沖銷標準",
-      "measures": "再次處置",
-      "detail": "* 公布日期：115/12/04\n* 證券代號：3441\n* 證券名稱：聯一光電股份有限公司\n* 處置原因：\n連續5個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置，且該連續期間曾達沖銷標準。\n* 處置起訖期間：\n自115年12月7日起7個營業日(115年12月7日至115年12月15日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券；\n(3)信用交易部分，則收足融資自備款或融券保證金。但信用交易了結及違約專戶委託買賣該有價證券時，不在此限。"
-    },
-    {
-      "market": "上櫃",
-      "code": "4577",
-      "name": "達航科技",
-      "type": "普通股",
-      "announcement_date": "2026-12-08",
-      "start": "2026-12-09",
-      "end": "2026-12-15",
-      "repeat": true,
-      "starts_on_target": false,
-      "last_day": true,
-      "reason": "連續3個營業日",
-      "measures": "再次處置",
-      "detail": "* 公布日期：115/12/08\n* 證券代號：4577\n* 證券名稱：達航科技股份有限公司\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置。\n* 處置起訖期間：\n自115年12月9日起5個營業日(115年12月9日至115年12月15日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券；\n(3)信用交易部分，則收足融資自備款或融券保證金。但信用交易了結及違約專戶委託買賣該有價證券時，不在此限。"
-    },
-    {
-      "market": "上櫃",
-      "code": "6690",
-      "name": "安碁資訊",
-      "type": "普通股",
-      "announcement_date": "2026-12-08",
-      "start": "2026-12-09",
-      "end": "2026-12-15",
-      "repeat": false,
-      "starts_on_target": false,
-      "last_day": true,
-      "reason": "連續3個營業日",
-      "measures": "第一次處置",
-      "detail": "* 公布日期：115/12/08\n* 證券代號：6690\n* 證券名稱：安碁資訊股份有限公司\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準。\n* 處置起訖期間：\n自115年12月9日起5個營業日(115年12月9日至115年12月15日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券之數量單筆達10交易單位或多筆累積達30交易單位以上時，向該投資人收取全部之買進價金或賣出證券；\n(3)信用交易部分，則收足融資自備款或融券保證金。但信用交易了結及違約專戶委託買賣該有價證券時，不在此限。"
-    },
-    {
-      "market": "上櫃",
-      "code": "80426",
-      "name": "金山電六",
-      "type": "可轉債",
-      "announcement_date": "2026-12-08",
-      "start": "2026-12-09",
-      "end": "2026-12-15",
-      "repeat": true,
-      "starts_on_target": false,
-      "last_day": true,
-      "reason": "連續3個營業日",
-      "measures": "再次處置",
-      "detail": "* 公布日期：115/12/08\n* 證券代號：80426\n* 證券名稱：臺灣金山電子工業股份有限公司國內第六次無擔保轉換公司債\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置。\n* 處置起訖期間：\n自115年12月9日起5個營業日(115年12月9日至115年12月15日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券。但違約專戶委託買賣該有價證券時，不在此限。"
-    },
     {
       "market": "上市",
       "code": "074198",
@@ -91,7 +31,7 @@
       "end": "2026-12-16",
       "repeat": false,
       "starts_on_target": false,
-      "last_day": false,
+      "last_day": true,
       "reason": "連續三次",
       "measures": "第一次處置",
       "detail": "１處置原因：該有價證券之交易，連續三個營業日達本公司「公布注意交易資訊」標準。\n２處置期間：自民國一百十五年十二月十日起至一百十五年十二月十六日﹝五個營業日，如遇：ａ有價證券最後交易日在處置期間，僅處置至最後交易日，ｂ有價證券停止買賣、全日暫停交易則順延執行，ｃ開休市日變動則調整處置迄日〕。\n３處置措施：\nａ以人工管制之撮合終端機執行撮合作業（約每二分鐘撮合一次）。\nｂ投資人每日委託買賣該有價證券數量單筆達十交易單位或多筆累積達三十交易單位以上時，應就其當日已委託之買賣，向該投資人收取全部之買進價金或賣出證券。"
@@ -106,7 +46,7 @@
       "end": "2026-12-16",
       "repeat": true,
       "starts_on_target": false,
-      "last_day": false,
+      "last_day": true,
       "reason": "連續三次及當日沖銷標準",
       "measures": "第二次處置",
       "detail": "１處置原因：該有價證券之交易，連續三個營業日及當日沖銷量百分比達本公司「公布注意交易資訊」標準，且該股票於最近三十個營業日內曾發布處置交易資訊。\n２處置期間：自民國一百十五年十二月八日起至一百十五年十二月十六日﹝七個營業日，如遇：ａ有價證券最後交易日在處置期間，僅處置至最後交易日，ｂ有價證券停止買賣、全日暫停交易則順延執行，ｃ開休市日變動則調整處置迄日〕。\n３處置措施：\nａ以人工管制之撮合終端機執行撮合作業（約每二分鐘撮合一次）。\nｂ所有投資人每日委託買賣該有價證券時，應就其當日已委託之買賣，向該投資人收取全部之買進價金或賣出證券。\nｃ信用交易部分，應收足融資自備款或融券保證金。有關信用交易了結部分，則依相關規定辦理。"
@@ -121,7 +61,7 @@
       "end": "2026-12-16",
       "repeat": true,
       "starts_on_target": false,
-      "last_day": false,
+      "last_day": true,
       "reason": "連續3個營業日",
       "measures": "再次處置",
       "detail": "* 公布日期：115/12/09\n* 證券代號：68702\n* 證券名稱：騰雲科技服務股份有限公司國內第二次無擔保轉換公司債\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置。\n* 處置起訖期間：\n自115年12月10日起5個營業日(115年12月10日至115年12月16日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券。但違約專戶委託買賣該有價證券時，不在此限。"
@@ -285,7 +225,7 @@
       "start": "2026-12-15",
       "end": "2026-12-21",
       "repeat": false,
-      "starts_on_target": true,
+      "starts_on_target": false,
       "last_day": false,
       "reason": "連續3個營業日",
       "measures": "第一次處置",
@@ -300,7 +240,7 @@
       "start": "2026-12-15",
       "end": "2026-12-21",
       "repeat": true,
-      "starts_on_target": true,
+      "starts_on_target": false,
       "last_day": false,
       "reason": "連續3個營業日",
       "measures": "再次處置",
@@ -315,7 +255,7 @@
       "start": "2026-12-15",
       "end": "2026-12-21",
       "repeat": true,
-      "starts_on_target": true,
+      "starts_on_target": false,
       "last_day": false,
       "reason": "連續3個營業日",
       "measures": "再次處置",
@@ -330,80 +270,65 @@
       "start": "2026-12-15",
       "end": "2026-12-21",
       "repeat": true,
-      "starts_on_target": true,
+      "starts_on_target": false,
       "last_day": false,
       "reason": "連續3個營業日",
       "measures": "再次處置",
       "detail": "* 公布日期：115/12/14\n* 證券代號：6865\n* 證券名稱：偉康科技股份有限公司\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置。\n* 處置起訖期間：\n自115年12月15日起5個營業日(115年12月15日至115年12月21日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券；\n(3)信用交易部分，則收足融資自備款或融券保證金。但信用交易了結及違約專戶委託買賣該有價證券時，不在此限。"
-    }
-  ],
-  "watchlist": [
-    {
-      "market": "上市",
-      "code": "2465",
-      "name": "麗臺",
-      "type": "普通股",
-      "official_situation": "115年12月11日至115年12月14日連續二次",
-      "official": true,
-      "rules": [
-        "再列注意1次（第一款）：連續3個營業日達處置標準"
-      ],
-      "counts": {
-        "consecutive_clause1": 2,
-        "consecutive_attention": 2,
-        "last5": 2,
-        "last10": 2,
-        "last30": 7
-      },
-      "latest_attention_date": "2026-12-14",
-      "latest_attention_reason": "最近六個營業日累積收盤價跌幅達33.83%﹝第一款﹞。且12月14日之週轉率為12.98%﹝第四款﹞。"
-    },
-    {
-      "market": "上市",
-      "code": "3167",
-      "name": "大量",
-      "type": "普通股",
-      "official_situation": "115年12月11日至115年12月14日連續二次",
-      "official": true,
-      "rules": [
-        "再列注意1次（第一款）：連續3個營業日達處置標準"
-      ],
-      "counts": {
-        "consecutive_clause1": 2,
-        "consecutive_attention": 2,
-        "last5": 2,
-        "last10": 2,
-        "last30": 6
-      },
-      "latest_attention_date": "2026-12-14",
-      "latest_attention_reason": "最近六個營業日累積收盤價跌幅達29.58%。且六個營業日起迄兩個營業日收盤價價差達118.00元﹝第一款﹞。"
-    },
-    {
-      "market": "上市",
-      "code": "6209",
-      "name": "今國光",
-      "type": "普通股",
-      "official_situation": "115年12月11日至115年12月14日連續二次",
-      "official": true,
-      "rules": [
-        "再列注意1次（第一款）：連續3個營業日達處置標準"
-      ],
-      "counts": {
-        "consecutive_clause1": 2,
-        "consecutive_attention": 2,
-        "last5": 2,
-        "last10": 2,
-        "last30": 3
-      },
-      "latest_attention_date": "2026-12-14",
-      "latest_attention_reason": "最近六個營業日累積收盤價跌幅達33.06%﹝第一款﹞。"
     },
     {
       "market": "上市",
       "code": "8046",
       "name": "南電",
       "type": "普通股",
-      "official_situation": "115年12月11日至115年12月14日連續二次",
+      "announcement_date": "2026-12-15",
+      "start": "2026-12-16",
+      "end": "2026-12-22",
+      "repeat": false,
+      "starts_on_target": true,
+      "last_day": false,
+      "reason": "連續三次",
+      "measures": "第一次處置",
+      "detail": "１處置原因：該有價證券之交易，連續三個營業日達本公司「公布注意交易資訊」標準。\n２處置期間：自民國一百十五年十二月十六日起至一百十五年十二月二十二日﹝五個營業日，如遇：ａ有價證券最後交易日在處置期間，僅處置至最後交易日，ｂ有價證券停止買賣、全日暫停交易則順延執行，ｃ開休市日變動則調整處置迄日〕。\n３處置措施：\nａ以人工管制之撮合終端機執行撮合作業（約每二分鐘撮合一次）。\nｂ投資人每日委託買賣該有價證券數量單筆達十交易單位或多筆累積達三十交易單位以上時，應就其當日已委託之買賣，向該投資人收取全部之買進價金或賣出證券。\nｃ信用交易部分，應收足融資自備款或融券保證金。有關信用交易了結部分，則依相關規定辦理。"
+    },
+    {
+      "market": "上櫃",
+      "code": "6274",
+      "name": "台燿",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "start": "2026-12-16",
+      "end": "2026-12-22",
+      "repeat": false,
+      "starts_on_target": true,
+      "last_day": false,
+      "reason": "連續3個營業日",
+      "measures": "第一次處置",
+      "detail": "* 公布日期：115/12/15\n* 證券代號：6274\n* 證券名稱：台燿科技股份有限公司\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準。\n* 處置起訖期間：\n自115年12月16日起5個營業日(115年12月16日至115年12月22日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券之數量單筆達10交易單位或多筆累積達30交易單位以上時，向該投資人收取全部之買進價金或賣出證券；\n(3)信用交易部分，則收足融資自備款或融券保證金。但信用交易了結及違約專戶委託買賣該有價證券時，不在此限。"
+    },
+    {
+      "market": "上櫃",
+      "code": "62746",
+      "name": "台燿六",
+      "type": "可轉債",
+      "announcement_date": "2026-12-15",
+      "start": "2026-12-16",
+      "end": "2026-12-22",
+      "repeat": false,
+      "starts_on_target": true,
+      "last_day": false,
+      "reason": "轉(交)換公司債之標的證券經本中心或臺灣證券交易所發布處置",
+      "measures": "第一次處置",
+      "detail": "* 公布日期：115/12/15\n* 證券代號：62746\n* 證券名稱：台燿科技股份有限公司國內第六次無擔保轉換公司債\n* 處置原因：\n該轉換公司債之標的證券上櫃股票台燿科技股份有限公司(代號：6274)經本中心發布處置\n* 處置起訖期間：\n自115年12月16日起5個營業日(115年12月16日至115年12月22日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券之數量單筆達10交易單位或多筆累積達30交易單位以上時，向該投資人收取全部之買進價金或賣出證券。但違約專戶委託買賣該有價證券時，不在此限。"
+    }
+  ],
+  "watchlist": [
+    {
+      "market": "上市",
+      "code": "4958",
+      "name": "臻鼎-KY",
+      "type": "普通股",
+      "official_situation": "115年12月14日至115年12月15日連續二次",
       "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
@@ -413,17 +338,17 @@
         "consecutive_attention": 2,
         "last5": 2,
         "last10": 2,
-        "last30": 4
+        "last30": 2
       },
-      "latest_attention_date": "2026-12-14",
-      "latest_attention_reason": "最近六個營業日累積收盤價跌幅達35.89%。且六個營業日起迄兩個營業日收盤價價差達159.00元﹝第一款﹞。"
+      "latest_attention_date": "2026-12-15",
+      "latest_attention_reason": "最近六個營業日累積收盤價跌幅達29.49%。且六個營業日起迄兩個營業日收盤價價差達96.50 元﹝第一款﹞。"
     },
     {
       "market": "上市",
       "code": "911868",
       "name": "同方友友-DR",
       "type": "存託憑證",
-      "official_situation": "115年12月2日至115年12月14日等九個營業日已有五次",
+      "official_situation": "115年12月3日至115年12月15日等九個營業日已有五次",
       "official": true,
       "rules": [
         "再列注意1次：最近10個營業日內6次達處置標準"
@@ -431,7 +356,7 @@
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
-        "last5": 2,
+        "last5": 1,
         "last10": 5,
         "last30": 6
       },
@@ -440,10 +365,10 @@
     },
     {
       "market": "上櫃",
-      "code": "6274",
-      "name": "台燿",
+      "code": "3564",
+      "name": "其陽",
       "type": "普通股",
-      "official_situation": "115年12月11日至115年12月14日連續二次",
+      "official_situation": "115年12月14日至115年12月15日連續二次",
       "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
@@ -453,75 +378,168 @@
         "consecutive_attention": 2,
         "last5": 2,
         "last10": 2,
-        "last30": 4
+        "last30": 2
       },
-      "latest_attention_date": "2026-12-14",
-      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價跌幅達36.53%(第一款)"
+      "latest_attention_date": "2026-12-15",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達41.64%(第一款)\n當日之成交量較最近六十個營業日日平均成交量放大12.56倍(第三款)\n當日週轉率達36.97%(第四款)"
+    },
+    {
+      "market": "上櫃",
+      "code": "4198",
+      "name": "欣大健康",
+      "type": "普通股",
+      "official_situation": "115年12月14日至115年12月15日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "latest_attention_date": "2026-12-15",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達33.32%(第一款)"
+    },
+    {
+      "market": "上櫃",
+      "code": "6423",
+      "name": "億而得",
+      "type": "普通股",
+      "official_situation": "115年12月14日至115年12月15日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "latest_attention_date": "2026-12-15",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達43.79%(第一款)\n當日之成交量較最近六十個營業日日平均成交量放大18.89倍(第三款)\n當日週轉率達8.25%(第四款)"
+    },
+    {
+      "market": "上櫃",
+      "code": "711809",
+      "name": "聖暉*永豐64購02",
+      "type": "權證",
+      "official_situation": "115年12月14日至115年12月15日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 5,
+        "last30": 7
+      },
+      "latest_attention_date": "2026-12-15",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達31.55%(第一款)"
+    },
+    {
+      "market": "上櫃",
+      "code": "713194",
+      "name": "環球晶統一78購01",
+      "type": "權證",
+      "official_situation": "115年12月14日至115年12月15日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "latest_attention_date": "2026-12-15",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價跌幅達41.87%(第一款)"
     }
   ],
   "exited": [
     {
-      "market": "上市",
-      "code": "2485",
-      "name": "兆赫",
+      "market": "上櫃",
+      "code": "3441",
+      "name": "聯一光",
       "type": "普通股",
-      "announcement_date": "2026-12-03",
-      "start": "2026-12-04",
-      "end": "2026-12-14",
-      "repeat": false,
+      "announcement_date": "2026-12-04",
+      "start": "2026-12-07",
+      "end": "2026-12-15",
+      "repeat": true,
       "starts_on_target": false,
       "last_day": false,
-      "reason": "連續三次及當日沖銷標準",
-      "measures": "第一次處置",
-      "detail": "１處置原因：該有價證券之交易，連續三個營業日及當日沖銷量百分比達本公司「公布注意交易資訊」標準。\n２處置期間：自民國一百十五年十二月四日起至一百十五年十二月十四日﹝七個營業日，如遇：ａ有價證券最後交易日在處置期間，僅處置至最後交易日，ｂ有價證券停止買賣、全日暫停交易則順延執行，ｃ開休市日變動則調整處置迄日〕。\n３處置措施：\nａ以人工管制之撮合終端機執行撮合作業（約每二分鐘撮合一次）。\nｂ投資人每日委託買賣該有價證券數量單筆達十交易單位或多筆累積達三十交易單位以上時，應就其當日已委託之買賣，向該投資人收取全部之買進價金或賣出證券。\nｃ信用交易部分，應收足融資自備款或融券保證金。有關信用交易了結部分，則依相關規定辦理。"
+      "reason": "連續5個營業日及沖銷標準",
+      "measures": "再次處置",
+      "detail": "* 公布日期：115/12/04\n* 證券代號：3441\n* 證券名稱：聯一光電股份有限公司\n* 處置原因：\n連續5個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置，且該連續期間曾達沖銷標準。\n* 處置起訖期間：\n自115年12月7日起7個營業日(115年12月7日至115年12月15日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券；\n(3)信用交易部分，則收足融資自備款或融券保證金。但信用交易了結及違約專戶委託買賣該有價證券時，不在此限。"
     },
     {
-      "market": "上市",
-      "code": "6272",
-      "name": "驊陞",
+      "market": "上櫃",
+      "code": "4577",
+      "name": "達航科技",
       "type": "普通股",
-      "announcement_date": "2026-12-07",
-      "start": "2026-12-08",
-      "end": "2026-12-14",
-      "repeat": false,
+      "announcement_date": "2026-12-08",
+      "start": "2026-12-09",
+      "end": "2026-12-15",
+      "repeat": true,
       "starts_on_target": false,
       "last_day": false,
-      "reason": "連續三次",
-      "measures": "第一次處置",
-      "detail": "１處置原因：該有價證券之交易，連續三個營業日達本公司「公布注意交易資訊」標準。\n２處置期間：自民國一百十五年十二月八日起至一百十五年十二月十四日﹝五個營業日，如遇：ａ有價證券最後交易日在處置期間，僅處置至最後交易日，ｂ有價證券停止買賣、全日暫停交易則順延執行，ｃ開休市日變動則調整處置迄日〕。\n３處置措施：\nａ以人工管制之撮合終端機執行撮合作業（約每二分鐘撮合一次）。\nｂ投資人每日委託買賣該有價證券數量單筆達十交易單位或多筆累積達三十交易單位以上時，應就其當日已委託之買賣，向該投資人收取全部之買進價金或賣出證券。\nｃ信用交易部分，應收足融資自備款或融券保證金。有關信用交易了結部分，則依相關規定辦理。"
+      "reason": "連續3個營業日",
+      "measures": "再次處置",
+      "detail": "* 公布日期：115/12/08\n* 證券代號：4577\n* 證券名稱：達航科技股份有限公司\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置。\n* 處置起訖期間：\n自115年12月9日起5個營業日(115年12月9日至115年12月15日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券；\n(3)信用交易部分，則收足融資自備款或融券保證金。但信用交易了結及違約專戶委託買賣該有價證券時，不在此限。"
     },
     {
-      "market": "上市",
-      "code": "8466",
-      "name": "美吉吉-KY",
+      "market": "上櫃",
+      "code": "6690",
+      "name": "安碁資訊",
       "type": "普通股",
-      "announcement_date": "2026-12-07",
-      "start": "2026-12-08",
-      "end": "2026-12-14",
+      "announcement_date": "2026-12-08",
+      "start": "2026-12-09",
+      "end": "2026-12-15",
       "repeat": false,
       "starts_on_target": false,
       "last_day": false,
-      "reason": "連續三次",
+      "reason": "連續3個營業日",
       "measures": "第一次處置",
-      "detail": "１處置原因：該有價證券之交易，連續三個營業日達本公司「公布注意交易資訊」標準。\n２處置期間：自民國一百十五年十二月八日起至一百十五年十二月十四日﹝五個營業日，如遇：ａ有價證券最後交易日在處置期間，僅處置至最後交易日，ｂ有價證券停止買賣、全日暫停交易則順延執行，ｃ開休市日變動則調整處置迄日〕。\n３處置措施：\nａ以人工管制之撮合終端機執行撮合作業（約每二分鐘撮合一次）。\nｂ投資人每日委託買賣該有價證券數量單筆達十交易單位或多筆累積達三十交易單位以上時，應就其當日已委託之買賣，向該投資人收取全部之買進價金或賣出證券。\nｃ信用交易部分，應收足融資自備款或融券保證金。有關信用交易了結部分，則依相關規定辦理。"
+      "detail": "* 公布日期：115/12/08\n* 證券代號：6690\n* 證券名稱：安碁資訊股份有限公司\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準。\n* 處置起訖期間：\n自115年12月9日起5個營業日(115年12月9日至115年12月15日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券之數量單筆達10交易單位或多筆累積達30交易單位以上時，向該投資人收取全部之買進價金或賣出證券；\n(3)信用交易部分，則收足融資自備款或融券保證金。但信用交易了結及違約專戶委託買賣該有價證券時，不在此限。"
+    },
+    {
+      "market": "上櫃",
+      "code": "80426",
+      "name": "金山電六",
+      "type": "可轉債",
+      "announcement_date": "2026-12-08",
+      "start": "2026-12-09",
+      "end": "2026-12-15",
+      "repeat": true,
+      "starts_on_target": false,
+      "last_day": false,
+      "reason": "連續3個營業日",
+      "measures": "再次處置",
+      "detail": "* 公布日期：115/12/08\n* 證券代號：80426\n* 證券名稱：臺灣金山電子工業股份有限公司國內第六次無擔保轉換公司債\n* 處置原因：\n連續3個營業日達本中心「公布注意交易資訊」標準，且最近30個營業日內曾發布處置。\n* 處置起訖期間：\n自115年12月9日起5個營業日(115年12月9日至115年12月15日)，如遇：\n(1)有價證券最後交易日在處置期間，僅處置至其最後交易日；\n(2)休市、有價證券停止買賣、全日暫停交易，則順延執行。\n* 處置措施：\n(1)以人工管制之撮合終端機執行撮合作業(約每2分鐘撮合一次)；\n(2)證券商應就投資人每日已委託買賣該有價證券，向該投資人收取全部之買進價金或賣出證券。但違約專戶委託買賣該有價證券時，不在此限。"
     }
   ],
   "attention": [
     {
       "market": "上櫃",
-      "code": "3529",
-      "name": "力旺",
+      "code": "6590",
+      "name": "普鴻",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
-        1,
-        5
+        1
       ],
       "clause_labels": [
-        "第一款",
-        "第五款"
+        "第一款"
       ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達28.25%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣550元(第一款)\n美商高盛亞證券公司當日受託買進該有價證券之成交量占當日該有價證券總成交量之比率為27.58%(第五款)",
+      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達39.08%(第一款)",
       "counts": {
         "consecutive_clause1": 7,
         "consecutive_attention": 7,
@@ -534,94 +552,23 @@
     },
     {
       "market": "上櫃",
-      "code": "6865",
-      "name": "偉康科技",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達40.45%(第一款)",
-      "counts": {
-        "consecutive_clause1": 6,
-        "consecutive_attention": 6,
-        "last5": 5,
-        "last10": 6,
-        "last30": 7
-      },
-      "in_watchlist": false,
-      "under_disposition": true
-    },
-    {
-      "market": "上櫃",
-      "code": "6590",
-      "name": "普鴻",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1,
-        2
-      ],
-      "clause_labels": [
-        "第一款",
-        "第二款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達58.92%(第一款)\n最近三十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達121.69%(第二款)\n最近六十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達170.74%(第二款)\n最近九十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達228.07%(第二款)",
-      "counts": {
-        "consecutive_clause1": 6,
-        "consecutive_attention": 6,
-        "last5": 5,
-        "last10": 6,
-        "last30": 6
-      },
-      "in_watchlist": false,
-      "under_disposition": true
-    },
-    {
-      "market": "上櫃",
-      "code": "81551",
-      "name": "博智一",
-      "type": "可轉債",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達30.98%(第一款)",
-      "counts": {
-        "consecutive_clause1": 4,
-        "consecutive_attention": 4,
-        "last5": 4,
-        "last10": 5,
-        "last30": 9
-      },
-      "in_watchlist": false,
-      "under_disposition": true
-    },
-    {
-      "market": "上櫃",
       "code": "729186",
       "name": "華星光統一61購01",
       "type": "權證",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         1
       ],
       "clause_labels": [
         "第一款"
       ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達48.66%(第一款)",
+      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達48.87%(第一款)",
       "counts": {
-        "consecutive_clause1": 4,
-        "consecutive_attention": 4,
-        "last5": 4,
-        "last10": 4,
-        "last30": 4
+        "consecutive_clause1": 5,
+        "consecutive_attention": 5,
+        "last5": 5,
+        "last10": 5,
+        "last30": 5
       },
       "in_watchlist": false,
       "under_disposition": true
@@ -631,68 +578,66 @@
       "code": "7717",
       "name": "萊德光電-KY",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         6
       ],
       "clause_labels": [
         "第六款"
       ],
-      "reason": "當日本益比為84.01、股價淨值比為15.32且為其所屬產業類別股價淨值比之3.65倍、當日週轉率達16.94%、美商高盛亞證券公司當日買進該有價證券之成交金額達3.4億元，且占當日該有價證券之總成交金額11.11%、凱基證券公司當日買進該有價證券之成交金額達7.66億元，且占當日該有價證券之總成交金額25.03%、凱基證券公司當日賣出該有價證券之成交金額達9.6億元，且占當日該有價證券之總成交金額31.36%、單一投資人當日買進該有價證券之成交金額達4.47億元，且占當日該有價證券之總成交金額14.59%、單一投資人當日賣出該有價證券之成交金額達4.46億元，且占當日該有價證券之總成交金額14.59%(第六款)",
+      "reason": "當日本益比為89.79、股價淨值比為16.37且為其所屬產業類別股價淨值比之3.99倍、當日週轉率達14.85%(第六款)",
       "counts": {
         "consecutive_clause1": 0,
-        "consecutive_attention": 2,
-        "last5": 2,
+        "consecutive_attention": 3,
+        "last5": 3,
         "last10": 6,
-        "last30": 10
+        "last30": 11
       },
       "in_watchlist": false,
       "under_disposition": false
     },
     {
-      "market": "上櫃",
-      "code": "4174",
-      "name": "浩鼎",
+      "market": "上市",
+      "code": "8046",
+      "name": "南電",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1,
-        2
-      ],
-      "clause_labels": [
-        "第一款",
-        "第二款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達41.87%(第一款)\n最近三十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達156.6%(第二款)\n最近六十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達357.76%(第二款)\n最近九十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達364.14%(第二款)",
-      "counts": {
-        "consecutive_clause1": 3,
-        "consecutive_attention": 3,
-        "last5": 3,
-        "last10": 4,
-        "last30": 8
-      },
-      "in_watchlist": false,
-      "under_disposition": true
-    },
-    {
-      "market": "上櫃",
-      "code": "1799",
-      "name": "易威",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         1
       ],
       "clause_labels": [
         "第一款"
       ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達33.29%(第一款)",
+      "reason": "最近六個營業日累積收盤價跌幅達32.18%。且六個營業日起迄兩個營業日收盤價價差達179.50元﹝第一款﹞。",
       "counts": {
         "consecutive_clause1": 3,
         "consecutive_attention": 3,
         "last5": 3,
         "last10": 3,
-        "last30": 3
+        "last30": 5
+      },
+      "in_watchlist": false,
+      "under_disposition": true
+    },
+    {
+      "market": "上櫃",
+      "code": "6274",
+      "name": "台燿",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達28.75%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣140元(第一款)",
+      "counts": {
+        "consecutive_clause1": 3,
+        "consecutive_attention": 3,
+        "last5": 3,
+        "last10": 3,
+        "last30": 5
       },
       "in_watchlist": false,
       "under_disposition": true
@@ -702,235 +647,43 @@
       "code": "711809",
       "name": "聖暉*永豐64購02",
       "type": "權證",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         1
       ],
       "clause_labels": [
         "第一款"
       ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達33.15%(第一款)",
-      "counts": {
-        "consecutive_clause1": 1,
-        "consecutive_attention": 1,
-        "last5": 1,
-        "last10": 5,
-        "last30": 6
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "7856",
-      "name": "漢測",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達27.86%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣300元(第一款)",
-      "counts": {
-        "consecutive_clause1": 1,
-        "consecutive_attention": 1,
-        "last5": 1,
-        "last10": 1,
-        "last30": 8
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "8272",
-      "name": "全景軟體",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1,
-        4
-      ],
-      "clause_labels": [
-        "第一款",
-        "第四款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達30.3%(第一款)\n當日週轉率達7.56%(第四款)",
-      "counts": {
-        "consecutive_clause1": 1,
-        "consecutive_attention": 3,
-        "last5": 3,
-        "last10": 4,
-        "last30": 8
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上市",
-      "code": "2465",
-      "name": "麗臺",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1,
-        4
-      ],
-      "clause_labels": [
-        "第一款",
-        "第四款"
-      ],
-      "reason": "最近六個營業日累積收盤價跌幅達33.83%﹝第一款﹞。且12月14日之週轉率為12.98%﹝第四款﹞。",
+      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達31.55%(第一款)",
       "counts": {
         "consecutive_clause1": 2,
         "consecutive_attention": 2,
         "last5": 2,
-        "last10": 2,
+        "last10": 5,
         "last30": 7
       },
       "in_watchlist": true,
       "under_disposition": false
     },
     {
-      "market": "上市",
-      "code": "3167",
-      "name": "大量",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日累積收盤價跌幅達29.58%。且六個營業日起迄兩個營業日收盤價價差達118.00元﹝第一款﹞。",
-      "counts": {
-        "consecutive_clause1": 2,
-        "consecutive_attention": 2,
-        "last5": 2,
-        "last10": 2,
-        "last30": 6
-      },
-      "in_watchlist": true,
-      "under_disposition": false
-    },
-    {
-      "market": "上市",
-      "code": "8046",
-      "name": "南電",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日累積收盤價跌幅達35.89%。且六個營業日起迄兩個營業日收盤價價差達159.00元﹝第一款﹞。",
-      "counts": {
-        "consecutive_clause1": 2,
-        "consecutive_attention": 2,
-        "last5": 2,
-        "last10": 2,
-        "last30": 4
-      },
-      "in_watchlist": true,
-      "under_disposition": false
-    },
-    {
       "market": "上櫃",
-      "code": "6274",
-      "name": "台燿",
+      "code": "6697",
+      "name": "東捷資訊",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
-        1
+        10
       ],
       "clause_labels": [
-        "第一款"
+        "第十款"
       ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達36.53%(第一款)",
-      "counts": {
-        "consecutive_clause1": 2,
-        "consecutive_attention": 2,
-        "last5": 2,
-        "last10": 2,
-        "last30": 4
-      },
-      "in_watchlist": true,
-      "under_disposition": false
-    },
-    {
-      "market": "上市",
-      "code": "6209",
-      "name": "今國光",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日累積收盤價跌幅達33.06%﹝第一款﹞。",
-      "counts": {
-        "consecutive_clause1": 2,
-        "consecutive_attention": 2,
-        "last5": 2,
-        "last10": 2,
-        "last30": 3
-      },
-      "in_watchlist": true,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "2221",
-      "name": "大甲",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        2,
-        13
-      ],
-      "clause_labels": [
-        "第二款",
-        "第十三款"
-      ],
-      "reason": "最近九十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達205.61%(第二款)\n最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達78.68%，當日之前一個營業日當日沖銷成交量占總成交量達86.63%（第十三款)",
+      "reason": "最近六個營業日(含當日)之累積週轉率為98.75%，當日週轉率達46.78%(第十款)",
       "counts": {
         "consecutive_clause1": 0,
-        "consecutive_attention": 3,
-        "last5": 3,
-        "last10": 3,
-        "last30": 4
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "1591",
-      "name": "駿吉-KY",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        3,
-        4
-      ],
-      "clause_labels": [
-        "第三款",
-        "第四款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達28.4%，當日之成交量較最近六十個營業日日平均成交量放大6.4倍(第三款)\n當日週轉率達5.21%(第四款)",
-      "counts": {
-        "consecutive_clause1": 0,
-        "consecutive_attention": 3,
-        "last5": 3,
-        "last10": 3,
-        "last30": 3
+        "consecutive_attention": 0,
+        "last5": 0,
+        "last10": 1,
+        "last30": 8
       },
       "in_watchlist": false,
       "under_disposition": false
@@ -940,134 +693,42 @@
       "code": "2033",
       "name": "佳大",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         2
       ],
       "clause_labels": [
         "第二款"
       ],
-      "reason": "最近六十個營業日起迄兩個營業日之收盤價漲幅達176.47% 。最近九十個營業日起迄兩個營業日之收盤價漲幅達347.61% ﹝第二款﹞。",
+      "reason": "最近六十個營業日起迄兩個營業日之收盤價漲幅達155.25% 。最近九十個營業日起迄兩個營業日之收盤價漲幅達347.50% ﹝第二款﹞。",
       "counts": {
         "consecutive_clause1": 0,
+        "consecutive_attention": 2,
+        "last5": 3,
+        "last10": 4,
+        "last30": 4
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上櫃",
+      "code": "7714",
+      "name": "創泓科技",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達24.7%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣47元(第一款)",
+      "counts": {
+        "consecutive_clause1": 1,
         "consecutive_attention": 1,
         "last5": 3,
-        "last10": 3,
-        "last30": 3
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上市",
-      "code": "7765",
-      "name": "中華資安",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        13
-      ],
-      "clause_labels": [
-        "第十三款"
-      ],
-      "reason": "12月11日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率80.03%，且12月11日當日沖銷成交量占該日總成交量比率87.38%﹝第十三款﹞。",
-      "counts": {
-        "consecutive_clause1": 0,
-        "consecutive_attention": 0,
-        "last5": 1,
-        "last10": 3,
-        "last30": 3
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "1569",
-      "name": "濱川",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達31.79%(第一款)",
-      "counts": {
-        "consecutive_clause1": 1,
-        "consecutive_attention": 1,
-        "last5": 1,
-        "last10": 1,
-        "last30": 5
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "3363",
-      "name": "上詮",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達27.36%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣45.5元(第一款)",
-      "counts": {
-        "consecutive_clause1": 1,
-        "consecutive_attention": 1,
-        "last5": 1,
-        "last10": 1,
-        "last30": 5
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "5475",
-      "name": "德宏",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        13
-      ],
-      "clause_labels": [
-        "第十三款"
-      ],
-      "reason": "最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達60.63%，當日之前一個營業日當日沖銷成交量占總成交量達74.06%（第十三款)",
-      "counts": {
-        "consecutive_clause1": 0,
-        "consecutive_attention": 0,
-        "last5": 0,
-        "last10": 0,
-        "last30": 5
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上市",
-      "code": "3026",
-      "name": "禾伸堂",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1
-      ],
-      "clause_labels": [
-        "第一款"
-      ],
-      "reason": "最近六個營業日累積收盤價跌幅達33.22%。且六個營業日起迄兩個營業日收盤價價差達90.50 元﹝第一款﹞。",
-      "counts": {
-        "consecutive_clause1": 1,
-        "consecutive_attention": 1,
-        "last5": 1,
-        "last10": 1,
+        "last10": 4,
         "last30": 4
       },
       "in_watchlist": false,
@@ -1075,40 +736,234 @@
     },
     {
       "market": "上市",
-      "code": "6672",
-      "name": "騰輝電子-KY",
+      "code": "4958",
+      "name": "臻鼎-KY",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         1
       ],
       "clause_labels": [
         "第一款"
       ],
-      "reason": "最近六個營業日累積收盤價跌幅達33.41%。且六個營業日起迄兩個營業日收盤價價差達90.00 元﹝第一款﹞。",
+      "reason": "最近六個營業日累積收盤價跌幅達29.49%。且六個營業日起迄兩個營業日收盤價價差達96.50 元﹝第一款﹞。",
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": true,
+      "under_disposition": false
+    },
+    {
+      "market": "上櫃",
+      "code": "3564",
+      "name": "其陽",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1,
+        3,
+        4
+      ],
+      "clause_labels": [
+        "第一款",
+        "第三款",
+        "第四款"
+      ],
+      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達41.64%(第一款)\n當日之成交量較最近六十個營業日日平均成交量放大12.56倍(第三款)\n當日週轉率達36.97%(第四款)",
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": true,
+      "under_disposition": false
+    },
+    {
+      "market": "上櫃",
+      "code": "4198",
+      "name": "欣大健康",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達33.32%(第一款)",
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": true,
+      "under_disposition": false
+    },
+    {
+      "market": "上櫃",
+      "code": "6423",
+      "name": "億而得",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1,
+        3,
+        4
+      ],
+      "clause_labels": [
+        "第一款",
+        "第三款",
+        "第四款"
+      ],
+      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達43.79%(第一款)\n當日之成交量較最近六十個營業日日平均成交量放大18.89倍(第三款)\n當日週轉率達8.25%(第四款)",
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": true,
+      "under_disposition": false
+    },
+    {
+      "market": "上櫃",
+      "code": "713194",
+      "name": "環球晶統一78購01",
+      "type": "權證",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達41.87%(第一款)",
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 2,
+        "last5": 2,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": true,
+      "under_disposition": false
+    },
+    {
+      "market": "上櫃",
+      "code": "3374",
+      "name": "精材",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達27%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣71元(第一款)",
       "counts": {
         "consecutive_clause1": 1,
         "consecutive_attention": 1,
         "last5": 1,
         "last10": 1,
-        "last30": 4
+        "last30": 5
       },
       "in_watchlist": false,
       "under_disposition": false
     },
     {
       "market": "上市",
-      "code": "4916",
-      "name": "事欣科",
+      "code": "1795",
+      "name": "美時",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1,
+        3
+      ],
+      "clause_labels": [
+        "第一款",
+        "第三款"
+      ],
+      "reason": "最近六個營業日累積收盤價漲幅達33.21%﹝第一款﹞。且12月15日之成交量為最近六十個營業日日平均成交量之5.24倍﹝第三款﹞。",
+      "counts": {
+        "consecutive_clause1": 1,
+        "consecutive_attention": 1,
+        "last5": 1,
+        "last10": 1,
+        "last30": 3
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上市",
+      "code": "037044",
+      "name": "南亞科統一64購01",
+      "type": "權證",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日累積收盤價跌幅達44.29%﹝第一款﹞。",
+      "counts": {
+        "consecutive_clause1": 1,
+        "consecutive_attention": 1,
+        "last5": 1,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上市",
+      "code": "056856",
+      "name": "聯詠統一62購01",
+      "type": "權證",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日累積收盤價漲幅達38.53%﹝第一款﹞。",
+      "counts": {
+        "consecutive_clause1": 1,
+        "consecutive_attention": 1,
+        "last5": 1,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上市",
+      "code": "3605",
+      "name": "宏致",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
       "clauses": [
         13
       ],
       "clause_labels": [
         "第十三款"
       ],
-      "reason": "12月11日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率66.50%，且12月11日當日沖銷成交量占該日總成交量比率70.05%﹝第十三款﹞。",
+      "reason": "12月14日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率64.72%，且12月14日當日沖銷成交量占該日總成交量比率73.65%﹝第十三款﹞。",
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
@@ -1121,17 +976,113 @@
     },
     {
       "market": "上市",
-      "code": "4958",
-      "name": "臻鼎-KY",
+      "code": "4576",
+      "name": "大銀微系統",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        13
+      ],
+      "clause_labels": [
+        "第十三款"
+      ],
+      "reason": "12月14日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率66.82%，且12月14日當日沖銷成交量占該日總成交量比率78.23%﹝第十三款﹞。",
+      "counts": {
+        "consecutive_clause1": 0,
+        "consecutive_attention": 0,
+        "last5": 0,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上市",
+      "code": "7823",
+      "name": "奧義賽博-KY創",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        3,
+        5
+      ],
+      "clause_labels": [
+        "第三款",
+        "第五款"
+      ],
+      "reason": "最近六個營業日累積收盤價漲幅達26.28%。且12月15日之成交量為最近六十個營業日日平均成交量之12.14 倍﹝第三款﹞。且12月15日元大證券商買進之比率為36.04%﹝第五款﹞。",
+      "counts": {
+        "consecutive_clause1": 0,
+        "consecutive_attention": 1,
+        "last5": 1,
+        "last10": 2,
+        "last30": 2
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上櫃",
+      "code": "4979",
+      "name": "華星光",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
       "clauses": [
         1
       ],
       "clause_labels": [
         "第一款"
       ],
-      "reason": "最近六個營業日累積收盤價跌幅達33.52%。且六個營業日起迄兩個營業日收盤價價差達79.50 元﹝第一款﹞。",
+      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達24.41%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣74元(第一款)",
+      "counts": {
+        "consecutive_clause1": 1,
+        "consecutive_attention": 1,
+        "last5": 1,
+        "last10": 1,
+        "last30": 2
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上櫃",
+      "code": "6221",
+      "name": "晉泰",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1,
+        4
+      ],
+      "clause_labels": [
+        "第一款",
+        "第四款"
+      ],
+      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達30.1%(第一款)\n當日週轉率達5.16%(第四款)",
+      "counts": {
+        "consecutive_clause1": 1,
+        "consecutive_attention": 1,
+        "last5": 1,
+        "last10": 1,
+        "last30": 2
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上市",
+      "code": "030493",
+      "name": "希華凱基64購03",
+      "type": "權證",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日累積收盤價漲幅達36.80%﹝第一款﹞。",
       "counts": {
         "consecutive_clause1": 1,
         "consecutive_attention": 1,
@@ -1144,17 +1095,17 @@
     },
     {
       "market": "上市",
-      "code": "6805",
-      "name": "富世達",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "code": "037254",
+      "name": "力積電統一5C購01",
+      "type": "權證",
+      "announcement_date": "2026-12-15",
       "clauses": [
         1
       ],
       "clause_labels": [
         "第一款"
       ],
-      "reason": "最近六個營業日累積收盤價跌幅達33.51%。且六個營業日起迄兩個營業日收盤價價差達370.00元﹝第一款﹞。",
+      "reason": "最近六個營業日累積收盤價跌幅達33.21%﹝第一款﹞。",
       "counts": {
         "consecutive_clause1": 1,
         "consecutive_attention": 1,
@@ -1166,45 +1117,18 @@
       "under_disposition": false
     },
     {
-      "market": "上櫃",
-      "code": "3564",
-      "name": "其陽",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        1,
-        4,
-        13
-      ],
-      "clause_labels": [
-        "第一款",
-        "第四款",
-        "第十三款"
-      ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達34.95%(第一款)\n當日週轉率達11.63%(第四款)\n最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達64.77%，當日之前一個營業日當日沖銷成交量占總成交量達73.28%（第十三款)",
-      "counts": {
-        "consecutive_clause1": 1,
-        "consecutive_attention": 1,
-        "last5": 1,
-        "last10": 1,
-        "last30": 1
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "4198",
-      "name": "欣大健康",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "market": "上市",
+      "code": "058911",
+      "name": "聯發科元大61購18",
+      "type": "權證",
+      "announcement_date": "2026-12-15",
       "clauses": [
         1
       ],
       "clause_labels": [
         "第一款"
       ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達30.64%(第一款)",
+      "reason": "最近六個營業日累積收盤價跌幅達32.89%﹝第一款﹞。",
       "counts": {
         "consecutive_clause1": 1,
         "consecutive_attention": 1,
@@ -1216,11 +1140,34 @@
       "under_disposition": false
     },
     {
-      "market": "上櫃",
-      "code": "6423",
-      "name": "億而得",
+      "market": "上市",
+      "code": "084891",
+      "name": "南亞科統一66購01",
+      "type": "權證",
+      "announcement_date": "2026-12-15",
+      "clauses": [
+        1
+      ],
+      "clause_labels": [
+        "第一款"
+      ],
+      "reason": "最近六個營業日累積收盤價跌幅達38.21%﹝第一款﹞。",
+      "counts": {
+        "consecutive_clause1": 1,
+        "consecutive_attention": 1,
+        "last5": 1,
+        "last10": 1,
+        "last30": 1
+      },
+      "in_watchlist": false,
+      "under_disposition": false
+    },
+    {
+      "market": "上市",
+      "code": "6550",
+      "name": "北極星藥業-KY",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         1,
         3
@@ -1229,7 +1176,7 @@
         "第一款",
         "第三款"
       ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達35.02%(第一款)\n當日之成交量較最近六十個營業日日平均成交量放大11.31倍(第三款)",
+      "reason": "最近六個營業日累積收盤價漲幅達35.07%﹝第一款﹞。且12月15日之成交量為最近六十個營業日日平均成交量之6.04倍﹝第三款﹞。",
       "counts": {
         "consecutive_clause1": 1,
         "consecutive_attention": 1,
@@ -1242,17 +1189,21 @@
     },
     {
       "market": "上櫃",
-      "code": "713194",
-      "name": "環球晶統一78購01",
-      "type": "權證",
-      "announcement_date": "2026-12-14",
+      "code": "6241",
+      "name": "鑫永洋",
+      "type": "普通股",
+      "announcement_date": "2026-12-15",
       "clauses": [
-        1
+        1,
+        3,
+        5
       ],
       "clause_labels": [
-        "第一款"
+        "第一款",
+        "第三款",
+        "第五款"
       ],
-      "reason": "最近六個營業日(含當日)累積之最後成交價跌幅達44.42%(第一款)",
+      "reason": "最近六個營業日(含當日)累積之最後成交價漲幅達36.57%(第一款)\n當日之成交量較最近六十個營業日日平均成交量放大9.29倍(第三款)\n富邦證券公司當日受託買進該有價證券之成交量占當日該有價證券總成交量之比率為61.56%(第五款)",
       "counts": {
         "consecutive_clause1": 1,
         "consecutive_attention": 1,
@@ -1268,21 +1219,19 @@
       "code": "3715",
       "name": "定穎投控",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
-        10,
         13
       ],
       "clause_labels": [
-        "第十款",
         "第十三款"
       ],
-      "reason": "最近六個營業日之累積週轉率為51.46%。且12月14日之週轉率為13.59%﹝第十款﹞。12月11日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率63.49%，且12月11日當日沖銷成交量占該日總成交量比率68.64%﹝第十三款﹞。",
+      "reason": "12月14日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率68.09%，且12月14日當日沖銷成交量占該日總成交量比率77.69%﹝第十三款﹞。",
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
         "last5": 0,
-        "last10": 1,
+        "last10": 0,
         "last30": 3
       },
       "in_watchlist": false,
@@ -1290,17 +1239,17 @@
     },
     {
       "market": "上市",
-      "code": "2355",
-      "name": "敬鵬",
+      "code": "2471",
+      "name": "資通",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         10
       ],
       "clause_labels": [
         "第十款"
       ],
-      "reason": "最近六個營業日之累積週轉率為111.29% 。且12月14日之週轉率為12.77%﹝第十款﹞。",
+      "reason": "最近六個營業日之累積週轉率為348.59% 。且12月15日之週轉率為58.98%﹝第十款﹞。",
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
@@ -1312,43 +1261,41 @@
       "under_disposition": false
     },
     {
-      "market": "上櫃",
-      "code": "6150",
-      "name": "撼訊",
+      "market": "上市",
+      "code": "4916",
+      "name": "事欣科",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
-        10,
         13
       ],
       "clause_labels": [
-        "第十款",
         "第十三款"
       ],
-      "reason": "最近六個營業日(含當日)之累積週轉率為95.94%，當日週轉率達30.04%(第十款)\n最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達64.47%，當日之前一個營業日當日沖銷成交量占總成交量達75.3%（第十三款)",
+      "reason": "12月14日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率68.99%，且12月14日當日沖銷成交量占該日總成交量比率73.54%﹝第十三款﹞。",
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
         "last5": 0,
         "last10": 1,
-        "last30": 1
+        "last30": 2
       },
       "in_watchlist": false,
       "under_disposition": false
     },
     {
-      "market": "上櫃",
-      "code": "6425",
-      "name": "易發",
+      "market": "上市",
+      "code": "1802",
+      "name": "台玻",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         13
       ],
       "clause_labels": [
         "第十三款"
       ],
-      "reason": "最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達60.38%，當日之前一個營業日當日沖銷成交量占總成交量達64.94%（第十三款)",
+      "reason": "12月14日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率70.55%，且12月14日當日沖銷成交量占該日總成交量比率73.96%﹝第十三款﹞。",
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
@@ -1364,14 +1311,14 @@
       "code": "2359",
       "name": "所羅門",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
-        13
+        10
       ],
       "clause_labels": [
-        "第十三款"
+        "第十款"
       ],
-      "reason": "12月11日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率77.97%，且12月11日當日沖銷成交量占該日總成交量比率87.18%﹝第十三款﹞。",
+      "reason": "最近六個營業日之累積週轉率為55.28%。且12月15日之週轉率為10.44%﹝第十款﹞。",
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
@@ -1384,17 +1331,17 @@
     },
     {
       "market": "上市",
-      "code": "6183",
-      "name": "關貿",
+      "code": "2468",
+      "name": "華經",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
-        9
+        10
       ],
       "clause_labels": [
-        "第九款"
+        "第十款"
       ],
-      "reason": "最近六個營業日平均成交量較最近六十個營業日之日平均成交量放大為6.13倍。當日之成交量較最近六十個營業日之平均成交量放大為 25.91倍﹝第九款﹞。",
+      "reason": "最近六個營業日之累積週轉率為421.25% 。且12月15日之週轉率為112.51% ﹝第十款﹞。",
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
@@ -1410,60 +1357,14 @@
       "code": "6614",
       "name": "資拓宏宇",
       "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        10
-      ],
-      "clause_labels": [
-        "第十款"
-      ],
-      "reason": "最近六個營業日之累積週轉率為64.69%。且12月14日之週轉率為19.88%﹝第十款﹞。",
-      "counts": {
-        "consecutive_clause1": 0,
-        "consecutive_attention": 0,
-        "last5": 0,
-        "last10": 0,
-        "last30": 0
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "7767",
-      "name": "仁大資訊",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
+      "announcement_date": "2026-12-15",
       "clauses": [
         13
       ],
       "clause_labels": [
         "第十三款"
       ],
-      "reason": "最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達68.77%，當日之前一個營業日當日沖銷成交量占總成交量達82.26%（第十三款)",
-      "counts": {
-        "consecutive_clause1": 0,
-        "consecutive_attention": 0,
-        "last5": 0,
-        "last10": 0,
-        "last30": 0
-      },
-      "in_watchlist": false,
-      "under_disposition": false
-    },
-    {
-      "market": "上櫃",
-      "code": "8088",
-      "name": "品安",
-      "type": "普通股",
-      "announcement_date": "2026-12-14",
-      "clauses": [
-        13
-      ],
-      "clause_labels": [
-        "第十三款"
-      ],
-      "reason": "最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達63.06%，當日之前一個營業日當日沖銷成交量占總成交量達67.09%（第十三款)",
+      "reason": "12月14日之最近六個營業日之當日沖銷成交量占最近六個營業日總成交量比率65.89%，且12月14日當日沖銷成交量占該日總成交量比率69.33%﹝第十三款﹞。",
       "counts": {
         "consecutive_clause1": 0,
         "consecutive_attention": 0,
