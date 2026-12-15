@@ -2,16 +2,17 @@ name: Update disposition list
 
 on:
   schedule:
-    # 19:05 Asia/Taipei (UTC+8), Mon-Fri, after TWSE/TPEx announcements
-    - cron: "5 11 * * 1-5"
-    # 19:35 Asia/Taipei backup: GitHub schedules can be delayed or dropped
-    # (the 19:05 run did not fire on 2026-12-14). Extra runs are harmless:
-    # the workflow only commits when the data actually changed.
-    - cron: "35 11 * * 1-5"
-    # 20:35 Asia/Taipei retry in case announcements were late
-    - cron: "35 12 * * 1-5"
-    # 21:05 Asia/Taipei final backup for the evening
-    - cron: "5 13 * * 1-5"
+    # Asia/Taipei (UTC+8), Mon-Fri, after TWSE/TPEx announcements.
+    # Odd minutes avoid GitHub's top-of-hour peak, when scheduled runs
+    # are most often delayed or dropped (2026-12-14: 19:05/20:35/21:05
+    # never fired). Extra runs are harmless: commit only on change.
+    - cron: "7 11 * * 1-5"   # 19:07 Taipei
+    - cron: "17 11 * * 1-5"  # 19:17
+    - cron: "27 11 * * 1-5"  # 19:27
+    - cron: "47 11 * * 1-5"  # 19:47
+    - cron: "17 12 * * 1-5"  # 20:17
+    - cron: "47 12 * * 1-5"  # 20:47
+    - cron: "17 13 * * 1-5"  # 21:17
   workflow_dispatch:
 
 permissions:
