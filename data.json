@@ -1,7 +1,7 @@
 {
   "target_date": "2026-12-16",
   "announcement_date": "2026-12-15",
-  "generated_at": "2026-12-16T13:00:08+08:00",
+  "generated_at": "2026-12-16T13:06:40+08:00",
   "sources": [
     {
       "name": "臺灣證券交易所",
@@ -17,7 +17,7 @@
     "total": 20,
     "last_day": 3,
     "exited": 4,
-    "watchlist": 7,
+    "watchlist": 6,
     "attention": 36
   },
   "active": [
@@ -328,8 +328,8 @@
       "code": "4958",
       "name": "臻鼎-KY",
       "type": "普通股",
-      "official_situation": "115年12月14日至115年12月15日連續二次",
-      "official": true,
+      "official_situation": "",
+      "official": false,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -348,8 +348,8 @@
       "code": "911868",
       "name": "同方友友-DR",
       "type": "存託憑證",
-      "official_situation": "115年12月3日至115年12月15日等九個營業日已有五次",
-      "official": true,
+      "official_situation": "",
+      "official": false,
       "rules": [
         "再列注意1次：最近10個營業日內6次達處置標準"
       ],
@@ -368,8 +368,8 @@
       "code": "3564",
       "name": "其陽",
       "type": "普通股",
-      "official_situation": "115年12月14日至115年12月15日連續二次",
-      "official": true,
+      "official_situation": "",
+      "official": false,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -388,8 +388,8 @@
       "code": "4198",
       "name": "欣大健康",
       "type": "普通股",
-      "official_situation": "115年12月14日至115年12月15日連續二次",
-      "official": true,
+      "official_situation": "",
+      "official": false,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -408,8 +408,8 @@
       "code": "6423",
       "name": "億而得",
       "type": "普通股",
-      "official_situation": "115年12月14日至115年12月15日連續二次",
-      "official": true,
+      "official_situation": "",
+      "official": false,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -425,31 +425,11 @@
     },
     {
       "market": "上櫃",
-      "code": "711809",
-      "name": "聖暉*永豐64購02",
-      "type": "權證",
-      "official_situation": "115年12月14日至115年12月15日連續二次",
-      "official": true,
-      "rules": [
-        "再列注意1次（第一款）：連續3個營業日達處置標準"
-      ],
-      "counts": {
-        "consecutive_clause1": 2,
-        "consecutive_attention": 2,
-        "last5": 2,
-        "last10": 5,
-        "last30": 7
-      },
-      "latest_attention_date": "2026-12-15",
-      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達31.55%(第一款)"
-    },
-    {
-      "market": "上櫃",
       "code": "713194",
       "name": "環球晶統一78購01",
       "type": "權證",
-      "official_situation": "115年12月14日至115年12月15日連續二次",
-      "official": true,
+      "official_situation": "",
+      "official": false,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -662,7 +642,7 @@
         "last10": 5,
         "last30": 7
       },
-      "in_watchlist": true,
+      "in_watchlist": false,
       "under_disposition": false
     },
     {
