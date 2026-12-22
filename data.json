@@ -1,7 +1,7 @@
 {
   "target_date": "2026-12-23",
   "announcement_date": "2026-12-22",
-  "generated_at": "2026-12-23T03:39:07+08:00",
+  "generated_at": "2026-12-23T03:55:18+08:00",
   "sources": [
     {
       "name": "臺灣證券交易所",
@@ -17,7 +17,7 @@
     "total": 16,
     "last_day": 4,
     "exited": 3,
-    "watchlist": 3,
+    "watchlist": 4,
     "attention": 45
   },
   "active": [
@@ -268,8 +268,8 @@
       "code": "056856",
       "name": "聯詠統一62購01",
       "type": "權證",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月21日至115年12月22日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -288,8 +288,8 @@
       "code": "2221",
       "name": "大甲",
       "type": "普通股",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月10日至115年12月22日等九個營業日已有五次",
+      "official": true,
       "rules": [
         "再列注意1次：最近10個營業日內6次達處置標準"
       ],
@@ -305,11 +305,31 @@
     },
     {
       "market": "上櫃",
+      "code": "3259",
+      "name": "鑫創",
+      "type": "普通股",
+      "official_situation": "115年12月21日至115年12月22日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 3,
+        "last5": 3,
+        "last10": 3,
+        "last30": 7
+      },
+      "latest_attention_date": "2026-12-22",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達46.59%(第一款)"
+    },
+    {
+      "market": "上櫃",
       "code": "7819",
       "name": "精誠金融",
       "type": "普通股",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月21日至115年12月22日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -559,7 +579,7 @@
         "last10": 3,
         "last30": 7
       },
-      "in_watchlist": false,
+      "in_watchlist": true,
       "under_disposition": false
     },
     {
