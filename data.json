@@ -1,7 +1,7 @@
 {
   "target_date": "2026-12-24",
   "announcement_date": "2026-12-23",
-  "generated_at": "2026-12-23T19:11:28+08:00",
+  "generated_at": "2026-12-24T01:52:50+08:00",
   "sources": [
     {
       "name": "臺灣證券交易所",
@@ -238,8 +238,8 @@
       "code": "063469",
       "name": "聯茂統一64購06",
       "type": "權證",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月22日至115年12月23日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
