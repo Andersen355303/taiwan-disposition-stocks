@@ -1078,21 +1078,56 @@ function downloadImage() {
   a.remove();
   showToast("圖片已下載，請到 LINE 選照片傳送；若沒有下載，請長按圖片儲存");
 }
+let lastLoadAt = 0;
+let loading = false;
 async function load() {
-  const resp = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
-  if (!resp.ok) throw new Error("data.json " + resp.status);
-  state.data = await resp.json();
-  const d = state.data;
+  if (loading) return false;
+  loading = true;
+  try {
+    const resp = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!resp.ok) throw new Error("data.json " + resp.status);
+    const fresh = await resp.json();
+    lastLoadAt = Date.now();
+    // LINE 等內建瀏覽器常把舊頁面留在背景；資料沒變就不重繪，避免打斷閱讀。
+    if (state.data && JSON.stringify(fresh) === JSON.stringify(state.data)) return false;
+    state.data = fresh;
+    const d = state.data;
   $("#subtitle").textContent =
     `${fmtFull(d.target_date)} 處置名單・依 ${fmtFull(d.announcement_date)} 盤後公告`;
   $("#footer").innerHTML =
     `資料來源：<a href="${esc(d.sources[0].url)}" target="_blank" rel="noopener">臺灣證券交易所</a>、` +
     `<a href="${esc(d.sources[1].url)}" target="_blank" rel="noopener">證券櫃檯買賣中心</a>公告。` +
     `每個交易日盤後自動更新；實際處置期間與措施以官方公告為準。`;
-  renderTiles();
-  render();
+    renderTiles();
+    render();
+    return true;
+  } finally {
+    loading = false;
+  }
 }
-$("#updateBtn").addEventListener("click", () => location.reload());
+function refreshIfStale() {
+  if (document.visibilityState === "visible" && Date.now() - lastLoadAt > 60000) {
+    load().catch(() => {});
+  }
+}
+$("#updateBtn").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  btn.textContent = "更新中…";
+  try {
+    const changed = await load();
+    showToast(changed ? "已更新到最新名單" : "已經是最新名單");
+  } catch {
+    showToast("更新失敗，請稍後再試一次");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "更新";
+  }
+});
+document.addEventListener("visibilitychange", refreshIfStale);
+window.addEventListener("pageshow", refreshIfStale);
+window.addEventListener("focus", refreshIfStale);
+setInterval(refreshIfStale, 5 * 60 * 1000);
 $("#search").addEventListener("input", (e) => { state.query = e.target.value.trim(); render(); });
 $("#search").addEventListener("keydown", (e) => {
   if (e.key === "Escape" && state.query) { e.stopPropagation(); clearSearch(true); }
