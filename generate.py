@@ -538,6 +538,17 @@ def main():
 
     latest_announcement = max(r["announcement_date"] for r in rows)
 
+    # A trading day may have no new disposition announcements at all; the
+    # day's attention/warning announcements still advance the list to the
+    # next session. Once the evening announcements are out (19:00 Taipei,
+    # after TWSE ~17:40 and TPEx ~18:10), treat today as announced; before
+    # that, the latest announced day is the previous trading day.
+    if is_trading_day(today, holidays) and (now.hour, now.minute) >= (19, 0):
+        expected_announcement = today
+    else:
+        expected_announcement = prev_trading_day(today, holidays)
+    latest_announcement = max(latest_announcement, expected_announcement)
+
     # Target = next trading day after the latest announcement. On a trading
     # day before that day's announcements are published this is today itself,
     # which is the correct list until the evening announcements arrive.
