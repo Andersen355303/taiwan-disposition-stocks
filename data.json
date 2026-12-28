@@ -1,7 +1,7 @@
 {
   "target_date": "2026-12-29",
   "announcement_date": "2026-12-28",
-  "generated_at": "2026-12-29T06:59:55+08:00",
+  "generated_at": "2026-12-29T07:23:30+08:00",
   "sources": [
     {
       "name": "臺灣證券交易所",
@@ -17,7 +17,7 @@
     "total": 13,
     "last_day": 2,
     "exited": 5,
-    "watchlist": 8,
+    "watchlist": 10,
     "attention": 40
   },
   "active": [
@@ -223,8 +223,8 @@
       "code": "059222",
       "name": "景碩統一61購04",
       "type": "權證",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月24日至115年12月28日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -243,8 +243,8 @@
       "code": "064436",
       "name": "GIS統一66購01",
       "type": "權證",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月24日至115年12月28日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -263,8 +263,8 @@
       "code": "079646",
       "name": "亞翔永豐64購02",
       "type": "權證",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月24日至115年12月28日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -283,8 +283,8 @@
       "code": "084083",
       "name": "玉晶光台新69購01",
       "type": "權證",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月24日至115年12月28日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -303,8 +303,8 @@
       "code": "5388",
       "name": "中磊",
       "type": "普通股",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月24日至115年12月28日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -323,8 +323,8 @@
       "code": "7765",
       "name": "中華資安",
       "type": "普通股",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月15日至115年12月28日等九個營業日已有五次",
+      "official": true,
       "rules": [
         "再列注意1次：最近10個營業日內6次達處置標準"
       ],
@@ -343,8 +343,8 @@
       "code": "7823",
       "name": "奧義賽博-KY創",
       "type": "普通股",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月24日至115年12月28日連續二次<br>115年12月15日至115年12月28日等九個營業日已有五次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準",
         "再列注意1次：最近10個營業日內6次達處置標準"
@@ -360,12 +360,32 @@
       "latest_attention_reason": "最近六個營業日累積收盤價漲幅達40.25%﹝第一款﹞。且12月28日之成交量為最近六十個營業日日平均成交量之10.06 倍﹝第三款﹞。12月28日之本益比為負值，且股價淨值比為10.72 。另當日週轉率為 9.32%，暨元大證券商成交買進金額達新臺幣壹億元以上，且占當日該有價證券總成交金額比率為25.04%﹝第六款﹞。"
     },
     {
+      "market": "上市",
+      "code": "9103",
+      "name": "美德醫療-DR",
+      "type": "存託憑證",
+      "official_situation": "115年12月15日至115年12月28日等九個營業日已有五次",
+      "official": true,
+      "rules": [
+        "再列注意1次：最近10個營業日內6次達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 0,
+        "consecutive_attention": 0,
+        "last5": 3,
+        "last10": 5,
+        "last30": 14
+      },
+      "latest_attention_date": "2026-12-24",
+      "latest_attention_reason": "公開資訊觀測站公告當日之前一個營業日臺灣存託憑證兩地收盤價溢價105.56% ﹝第八款﹞。"
+    },
+    {
       "market": "上櫃",
       "code": "3664",
       "name": "安瑞-KY",
       "type": "普通股",
-      "official_situation": "",
-      "official": false,
+      "official_situation": "115年12月24日至115年12月28日連續二次",
+      "official": true,
       "rules": [
         "再列注意1次（第一款）：連續3個營業日達處置標準"
       ],
@@ -378,6 +398,26 @@
       },
       "latest_attention_date": "2026-12-28",
       "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達39.73%(第一款)"
+    },
+    {
+      "market": "上櫃",
+      "code": "4174",
+      "name": "浩鼎",
+      "type": "普通股",
+      "official_situation": "115年12月24日至115年12月28日連續二次",
+      "official": true,
+      "rules": [
+        "再列注意1次（第一款）：連續3個營業日達處置標準"
+      ],
+      "counts": {
+        "consecutive_clause1": 2,
+        "consecutive_attention": 3,
+        "last5": 3,
+        "last10": 4,
+        "last30": 10
+      },
+      "latest_attention_date": "2026-12-28",
+      "latest_attention_reason": "最近六個營業日(含當日)累積之最後成交價漲幅達48.11%(第一款)\n最近三十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達171.18%(第二款)\n最近六十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達442.37%(第二款)\n最近九十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達557.94%(第二款)"
     }
   ],
   "exited": [
@@ -622,7 +662,7 @@
         "last10": 4,
         "last30": 10
       },
-      "in_watchlist": false,
+      "in_watchlist": true,
       "under_disposition": false
     },
     {
